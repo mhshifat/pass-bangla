@@ -13,6 +13,7 @@ import { reportsRouter } from "@/modules/reports/server/procedures"
 import { insightsRouter } from "@/modules/insights/server/procedures"
 import { quickActionsRouter } from "@/modules/quick-actions/server/procedures"
 
+import { securityAnalyticsRouter } from "@/modules/security-analytics/server/procedures"
 import { healthRouter } from "@/modules/health/server/procedures"
 
 export const appRouter = createTRPCRouter({
@@ -30,6 +31,7 @@ export const appRouter = createTRPCRouter({
   reports: reportsRouter,
   insights: insightsRouter,
   quickActions: quickActionsRouter,
+  securityAnalytics: securityAnalyticsRouter,
 });
 // export type definition of API
 export type AppRouter = typeof appRouter;

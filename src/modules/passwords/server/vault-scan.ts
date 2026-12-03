@@ -29,7 +29,7 @@ const scans = new WeakMap<object, Promise<ScanEntry[]>>()
 
 async function decryptVault(userId: string): Promise<ScanEntry[]> {
   const passwords = await prisma.password.findMany({
-    where: { ownerId: userId },
+    where: { ownerId: userId, signInWith: null },
     orderBy: { createdAt: "desc" },
     take: MAX_SCAN_PASSWORDS,
     select: {

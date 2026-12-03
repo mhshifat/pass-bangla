@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { useTranslation } from "react-i18next"
+import { providerName } from "@/lib/sign-in-providers"
 import { trpc } from "@/trpc/client"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -270,6 +271,11 @@ export function TemporaryPasswordShareView({ token }: TemporaryPasswordShareView
             </div>
           </div>
 
+          {password.signInWith ? (
+            <div className="rounded-md border bg-background px-3 py-2 text-sm">
+              {t("passwords.signInWithProvider", { provider: providerName(password.signInWith) })}
+            </div>
+          ) : (
           <div className="space-y-2">
             <label className="text-sm font-medium">{t("common.password")}</label>
             <FormErrorDisplay error={decryptionError} />
@@ -315,6 +321,7 @@ export function TemporaryPasswordShareView({ token }: TemporaryPasswordShareView
               </Button>
             </div>
           </div>
+          )}
 
           {password.url && (
             <div className="space-y-2">

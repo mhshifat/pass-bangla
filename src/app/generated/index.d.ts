@@ -233,6 +233,16 @@ export type ReportTemplate = $Result.DefaultSelection<Prisma.$ReportTemplatePayl
  * 
  */
 export type ScheduledReport = $Result.DefaultSelection<Prisma.$ScheduledReportPayload>
+/**
+ * Model KnownDevice
+ * 
+ */
+export type KnownDevice = $Result.DefaultSelection<Prisma.$KnownDevicePayload>
+/**
+ * Model AccessBlock
+ * 
+ */
+export type AccessBlock = $Result.DefaultSelection<Prisma.$AccessBlockPayload>
 
 /**
  * Enums
@@ -922,6 +932,26 @@ export class PrismaClient<
     * ```
     */
   get scheduledReport(): Prisma.ScheduledReportDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.knownDevice`: Exposes CRUD operations for the **KnownDevice** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more KnownDevices
+    * const knownDevices = await prisma.knownDevice.findMany()
+    * ```
+    */
+  get knownDevice(): Prisma.KnownDeviceDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.accessBlock`: Exposes CRUD operations for the **AccessBlock** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AccessBlocks
+    * const accessBlocks = await prisma.accessBlock.findMany()
+    * ```
+    */
+  get accessBlock(): Prisma.AccessBlockDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1399,7 +1429,9 @@ export namespace Prisma {
     DataDeletionRequest: 'DataDeletionRequest',
     Report: 'Report',
     ReportTemplate: 'ReportTemplate',
-    ScheduledReport: 'ScheduledReport'
+    ScheduledReport: 'ScheduledReport',
+    KnownDevice: 'KnownDevice',
+    AccessBlock: 'AccessBlock'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1415,7 +1447,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "company" | "user" | "account" | "session" | "password" | "passwordHistory" | "passwordBreach" | "passwordRotationPolicy" | "passwordRotation" | "folder" | "passwordShare" | "temporaryPasswordShare" | "temporaryShareAccess" | "team" | "teamMember" | "tag" | "passwordTag" | "auditLog" | "auditLogArchive" | "auditLogSearch" | "settings" | "threatEvent" | "rateLimit" | "role" | "permission" | "rolePermission" | "mfaCredential" | "recoveryCode" | "passkeyCredential" | "savedSearch" | "searchHistory" | "passwordTemplate" | "emailVerificationToken" | "passwordResetToken" | "securityQuestion" | "ipWhitelist" | "geographicRestriction" | "passwordPolicy" | "dataRetentionPolicy" | "dataExport" | "dataDeletionRequest" | "report" | "reportTemplate" | "scheduledReport"
+      modelProps: "company" | "user" | "account" | "session" | "password" | "passwordHistory" | "passwordBreach" | "passwordRotationPolicy" | "passwordRotation" | "folder" | "passwordShare" | "temporaryPasswordShare" | "temporaryShareAccess" | "team" | "teamMember" | "tag" | "passwordTag" | "auditLog" | "auditLogArchive" | "auditLogSearch" | "settings" | "threatEvent" | "rateLimit" | "role" | "permission" | "rolePermission" | "mfaCredential" | "recoveryCode" | "passkeyCredential" | "savedSearch" | "searchHistory" | "passwordTemplate" | "emailVerificationToken" | "passwordResetToken" | "securityQuestion" | "ipWhitelist" | "geographicRestriction" | "passwordPolicy" | "dataRetentionPolicy" | "dataExport" | "dataDeletionRequest" | "report" | "reportTemplate" | "scheduledReport" | "knownDevice" | "accessBlock"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4675,6 +4707,154 @@ export namespace Prisma {
           }
         }
       }
+      KnownDevice: {
+        payload: Prisma.$KnownDevicePayload<ExtArgs>
+        fields: Prisma.KnownDeviceFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.KnownDeviceFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnownDevicePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.KnownDeviceFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnownDevicePayload>
+          }
+          findFirst: {
+            args: Prisma.KnownDeviceFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnownDevicePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.KnownDeviceFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnownDevicePayload>
+          }
+          findMany: {
+            args: Prisma.KnownDeviceFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnownDevicePayload>[]
+          }
+          create: {
+            args: Prisma.KnownDeviceCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnownDevicePayload>
+          }
+          createMany: {
+            args: Prisma.KnownDeviceCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.KnownDeviceCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnownDevicePayload>[]
+          }
+          delete: {
+            args: Prisma.KnownDeviceDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnownDevicePayload>
+          }
+          update: {
+            args: Prisma.KnownDeviceUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnownDevicePayload>
+          }
+          deleteMany: {
+            args: Prisma.KnownDeviceDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.KnownDeviceUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.KnownDeviceUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnownDevicePayload>[]
+          }
+          upsert: {
+            args: Prisma.KnownDeviceUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KnownDevicePayload>
+          }
+          aggregate: {
+            args: Prisma.KnownDeviceAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateKnownDevice>
+          }
+          groupBy: {
+            args: Prisma.KnownDeviceGroupByArgs<ExtArgs>
+            result: $Utils.Optional<KnownDeviceGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.KnownDeviceCountArgs<ExtArgs>
+            result: $Utils.Optional<KnownDeviceCountAggregateOutputType> | number
+          }
+        }
+      }
+      AccessBlock: {
+        payload: Prisma.$AccessBlockPayload<ExtArgs>
+        fields: Prisma.AccessBlockFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AccessBlockFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccessBlockPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AccessBlockFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccessBlockPayload>
+          }
+          findFirst: {
+            args: Prisma.AccessBlockFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccessBlockPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AccessBlockFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccessBlockPayload>
+          }
+          findMany: {
+            args: Prisma.AccessBlockFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccessBlockPayload>[]
+          }
+          create: {
+            args: Prisma.AccessBlockCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccessBlockPayload>
+          }
+          createMany: {
+            args: Prisma.AccessBlockCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AccessBlockCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccessBlockPayload>[]
+          }
+          delete: {
+            args: Prisma.AccessBlockDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccessBlockPayload>
+          }
+          update: {
+            args: Prisma.AccessBlockUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccessBlockPayload>
+          }
+          deleteMany: {
+            args: Prisma.AccessBlockDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AccessBlockUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AccessBlockUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccessBlockPayload>[]
+          }
+          upsert: {
+            args: Prisma.AccessBlockUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccessBlockPayload>
+          }
+          aggregate: {
+            args: Prisma.AccessBlockAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAccessBlock>
+          }
+          groupBy: {
+            args: Prisma.AccessBlockGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AccessBlockGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AccessBlockCountArgs<ExtArgs>
+            result: $Utils.Optional<AccessBlockCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -4827,6 +5007,8 @@ export namespace Prisma {
     report?: ReportOmit
     reportTemplate?: ReportTemplateOmit
     scheduledReport?: ScheduledReportOmit
+    knownDevice?: KnownDeviceOmit
+    accessBlock?: AccessBlockOmit
   }
 
   /* Types for Logging */
@@ -12238,6 +12420,7 @@ export namespace Prisma {
     username: string | null
     password: string | null
     url: string | null
+    signInWith: string | null
     notes: string | null
     folderId: string | null
     companyId: string | null
@@ -12258,6 +12441,7 @@ export namespace Prisma {
     username: string | null
     password: string | null
     url: string | null
+    signInWith: string | null
     notes: string | null
     folderId: string | null
     companyId: string | null
@@ -12278,6 +12462,7 @@ export namespace Prisma {
     username: number
     password: number
     url: number
+    signInWith: number
     notes: number
     folderId: number
     companyId: number
@@ -12300,6 +12485,7 @@ export namespace Prisma {
     username?: true
     password?: true
     url?: true
+    signInWith?: true
     notes?: true
     folderId?: true
     companyId?: true
@@ -12320,6 +12506,7 @@ export namespace Prisma {
     username?: true
     password?: true
     url?: true
+    signInWith?: true
     notes?: true
     folderId?: true
     companyId?: true
@@ -12340,6 +12527,7 @@ export namespace Prisma {
     username?: true
     password?: true
     url?: true
+    signInWith?: true
     notes?: true
     folderId?: true
     companyId?: true
@@ -12433,6 +12621,7 @@ export namespace Prisma {
     username: string
     password: string
     url: string | null
+    signInWith: string | null
     notes: string | null
     folderId: string | null
     companyId: string | null
@@ -12470,6 +12659,7 @@ export namespace Prisma {
     username?: boolean
     password?: boolean
     url?: boolean
+    signInWith?: boolean
     notes?: boolean
     folderId?: boolean
     companyId?: boolean
@@ -12501,6 +12691,7 @@ export namespace Prisma {
     username?: boolean
     password?: boolean
     url?: boolean
+    signInWith?: boolean
     notes?: boolean
     folderId?: boolean
     companyId?: boolean
@@ -12525,6 +12716,7 @@ export namespace Prisma {
     username?: boolean
     password?: boolean
     url?: boolean
+    signInWith?: boolean
     notes?: boolean
     folderId?: boolean
     companyId?: boolean
@@ -12549,6 +12741,7 @@ export namespace Prisma {
     username?: boolean
     password?: boolean
     url?: boolean
+    signInWith?: boolean
     notes?: boolean
     folderId?: boolean
     companyId?: boolean
@@ -12563,7 +12756,7 @@ export namespace Prisma {
     rotationPolicyId?: boolean
   }
 
-  export type PasswordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "username" | "password" | "url" | "notes" | "folderId" | "companyId" | "strength" | "hasTotp" | "totpSecret" | "expiresAt" | "isFavorite" | "ownerId" | "createdAt" | "updatedAt" | "rotationPolicyId", ExtArgs["result"]["password"]>
+  export type PasswordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "username" | "password" | "url" | "signInWith" | "notes" | "folderId" | "companyId" | "strength" | "hasTotp" | "totpSecret" | "expiresAt" | "isFavorite" | "ownerId" | "createdAt" | "updatedAt" | "rotationPolicyId", ExtArgs["result"]["password"]>
   export type PasswordInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     owner?: boolean | UserDefaultArgs<ExtArgs>
     folder?: boolean | Password$folderArgs<ExtArgs>
@@ -12610,6 +12803,7 @@ export namespace Prisma {
       username: string
       password: string
       url: string | null
+      signInWith: string | null
       notes: string | null
       folderId: string | null
       companyId: string | null
@@ -13060,6 +13254,7 @@ export namespace Prisma {
     readonly username: FieldRef<"Password", 'String'>
     readonly password: FieldRef<"Password", 'String'>
     readonly url: FieldRef<"Password", 'String'>
+    readonly signInWith: FieldRef<"Password", 'String'>
     readonly notes: FieldRef<"Password", 'String'>
     readonly folderId: FieldRef<"Password", 'String'>
     readonly companyId: FieldRef<"Password", 'String'>
@@ -27656,6 +27851,10 @@ export namespace Prisma {
     resourceId: string | null
     ipAddress: string | null
     userAgent: string | null
+    country: string | null
+    city: string | null
+    source: string | null
+    deviceId: string | null
     status: $Enums.AuditStatus | null
     createdAt: Date | null
   }
@@ -27669,6 +27868,10 @@ export namespace Prisma {
     resourceId: string | null
     ipAddress: string | null
     userAgent: string | null
+    country: string | null
+    city: string | null
+    source: string | null
+    deviceId: string | null
     status: $Enums.AuditStatus | null
     createdAt: Date | null
   }
@@ -27683,6 +27886,10 @@ export namespace Prisma {
     details: number
     ipAddress: number
     userAgent: number
+    country: number
+    city: number
+    source: number
+    deviceId: number
     status: number
     createdAt: number
     _all: number
@@ -27698,6 +27905,10 @@ export namespace Prisma {
     resourceId?: true
     ipAddress?: true
     userAgent?: true
+    country?: true
+    city?: true
+    source?: true
+    deviceId?: true
     status?: true
     createdAt?: true
   }
@@ -27711,6 +27922,10 @@ export namespace Prisma {
     resourceId?: true
     ipAddress?: true
     userAgent?: true
+    country?: true
+    city?: true
+    source?: true
+    deviceId?: true
     status?: true
     createdAt?: true
   }
@@ -27725,6 +27940,10 @@ export namespace Prisma {
     details?: true
     ipAddress?: true
     userAgent?: true
+    country?: true
+    city?: true
+    source?: true
+    deviceId?: true
     status?: true
     createdAt?: true
     _all?: true
@@ -27812,6 +28031,10 @@ export namespace Prisma {
     details: JsonValue | null
     ipAddress: string | null
     userAgent: string | null
+    country: string | null
+    city: string | null
+    source: string | null
+    deviceId: string | null
     status: $Enums.AuditStatus
     createdAt: Date
     _count: AuditLogCountAggregateOutputType | null
@@ -27843,6 +28066,10 @@ export namespace Prisma {
     details?: boolean
     ipAddress?: boolean
     userAgent?: boolean
+    country?: boolean
+    city?: boolean
+    source?: boolean
+    deviceId?: boolean
     status?: boolean
     createdAt?: boolean
     user?: boolean | AuditLog$userArgs<ExtArgs>
@@ -27859,6 +28086,10 @@ export namespace Prisma {
     details?: boolean
     ipAddress?: boolean
     userAgent?: boolean
+    country?: boolean
+    city?: boolean
+    source?: boolean
+    deviceId?: boolean
     status?: boolean
     createdAt?: boolean
     user?: boolean | AuditLog$userArgs<ExtArgs>
@@ -27875,6 +28106,10 @@ export namespace Prisma {
     details?: boolean
     ipAddress?: boolean
     userAgent?: boolean
+    country?: boolean
+    city?: boolean
+    source?: boolean
+    deviceId?: boolean
     status?: boolean
     createdAt?: boolean
     user?: boolean | AuditLog$userArgs<ExtArgs>
@@ -27891,11 +28126,15 @@ export namespace Prisma {
     details?: boolean
     ipAddress?: boolean
     userAgent?: boolean
+    country?: boolean
+    city?: boolean
+    source?: boolean
+    deviceId?: boolean
     status?: boolean
     createdAt?: boolean
   }
 
-  export type AuditLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "companyId" | "action" | "resource" | "resourceId" | "details" | "ipAddress" | "userAgent" | "status" | "createdAt", ExtArgs["result"]["auditLog"]>
+  export type AuditLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "companyId" | "action" | "resource" | "resourceId" | "details" | "ipAddress" | "userAgent" | "country" | "city" | "source" | "deviceId" | "status" | "createdAt", ExtArgs["result"]["auditLog"]>
   export type AuditLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | AuditLog$userArgs<ExtArgs>
     company?: boolean | AuditLog$companyArgs<ExtArgs>
@@ -27925,6 +28164,10 @@ export namespace Prisma {
       details: Prisma.JsonValue | null
       ipAddress: string | null
       userAgent: string | null
+      country: string | null
+      city: string | null
+      source: string | null
+      deviceId: string | null
       status: $Enums.AuditStatus
       createdAt: Date
     }, ExtArgs["result"]["auditLog"]>
@@ -28361,6 +28604,10 @@ export namespace Prisma {
     readonly details: FieldRef<"AuditLog", 'Json'>
     readonly ipAddress: FieldRef<"AuditLog", 'String'>
     readonly userAgent: FieldRef<"AuditLog", 'String'>
+    readonly country: FieldRef<"AuditLog", 'String'>
+    readonly city: FieldRef<"AuditLog", 'String'>
+    readonly source: FieldRef<"AuditLog", 'String'>
+    readonly deviceId: FieldRef<"AuditLog", 'String'>
     readonly status: FieldRef<"AuditLog", 'AuditStatus'>
     readonly createdAt: FieldRef<"AuditLog", 'DateTime'>
   }
@@ -59132,6 +59379,2136 @@ export namespace Prisma {
 
 
   /**
+   * Model KnownDevice
+   */
+
+  export type AggregateKnownDevice = {
+    _count: KnownDeviceCountAggregateOutputType | null
+    _min: KnownDeviceMinAggregateOutputType | null
+    _max: KnownDeviceMaxAggregateOutputType | null
+  }
+
+  export type KnownDeviceMinAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    userId: string | null
+    deviceId: string | null
+    name: string | null
+    source: string | null
+    status: string | null
+    lastIp: string | null
+    lastCountry: string | null
+    lastCity: string | null
+    firstSeenAt: Date | null
+    lastSeenAt: Date | null
+    reviewedBy: string | null
+    reviewedAt: Date | null
+  }
+
+  export type KnownDeviceMaxAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    userId: string | null
+    deviceId: string | null
+    name: string | null
+    source: string | null
+    status: string | null
+    lastIp: string | null
+    lastCountry: string | null
+    lastCity: string | null
+    firstSeenAt: Date | null
+    lastSeenAt: Date | null
+    reviewedBy: string | null
+    reviewedAt: Date | null
+  }
+
+  export type KnownDeviceCountAggregateOutputType = {
+    id: number
+    companyId: number
+    userId: number
+    deviceId: number
+    name: number
+    source: number
+    status: number
+    lastIp: number
+    lastCountry: number
+    lastCity: number
+    firstSeenAt: number
+    lastSeenAt: number
+    reviewedBy: number
+    reviewedAt: number
+    _all: number
+  }
+
+
+  export type KnownDeviceMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    userId?: true
+    deviceId?: true
+    name?: true
+    source?: true
+    status?: true
+    lastIp?: true
+    lastCountry?: true
+    lastCity?: true
+    firstSeenAt?: true
+    lastSeenAt?: true
+    reviewedBy?: true
+    reviewedAt?: true
+  }
+
+  export type KnownDeviceMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    userId?: true
+    deviceId?: true
+    name?: true
+    source?: true
+    status?: true
+    lastIp?: true
+    lastCountry?: true
+    lastCity?: true
+    firstSeenAt?: true
+    lastSeenAt?: true
+    reviewedBy?: true
+    reviewedAt?: true
+  }
+
+  export type KnownDeviceCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    userId?: true
+    deviceId?: true
+    name?: true
+    source?: true
+    status?: true
+    lastIp?: true
+    lastCountry?: true
+    lastCity?: true
+    firstSeenAt?: true
+    lastSeenAt?: true
+    reviewedBy?: true
+    reviewedAt?: true
+    _all?: true
+  }
+
+  export type KnownDeviceAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which KnownDevice to aggregate.
+     */
+    where?: KnownDeviceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KnownDevices to fetch.
+     */
+    orderBy?: KnownDeviceOrderByWithRelationInput | KnownDeviceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: KnownDeviceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KnownDevices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KnownDevices.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned KnownDevices
+    **/
+    _count?: true | KnownDeviceCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: KnownDeviceMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: KnownDeviceMaxAggregateInputType
+  }
+
+  export type GetKnownDeviceAggregateType<T extends KnownDeviceAggregateArgs> = {
+        [P in keyof T & keyof AggregateKnownDevice]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateKnownDevice[P]>
+      : GetScalarType<T[P], AggregateKnownDevice[P]>
+  }
+
+
+
+
+  export type KnownDeviceGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: KnownDeviceWhereInput
+    orderBy?: KnownDeviceOrderByWithAggregationInput | KnownDeviceOrderByWithAggregationInput[]
+    by: KnownDeviceScalarFieldEnum[] | KnownDeviceScalarFieldEnum
+    having?: KnownDeviceScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: KnownDeviceCountAggregateInputType | true
+    _min?: KnownDeviceMinAggregateInputType
+    _max?: KnownDeviceMaxAggregateInputType
+  }
+
+  export type KnownDeviceGroupByOutputType = {
+    id: string
+    companyId: string
+    userId: string
+    deviceId: string
+    name: string
+    source: string
+    status: string
+    lastIp: string | null
+    lastCountry: string | null
+    lastCity: string | null
+    firstSeenAt: Date
+    lastSeenAt: Date
+    reviewedBy: string | null
+    reviewedAt: Date | null
+    _count: KnownDeviceCountAggregateOutputType | null
+    _min: KnownDeviceMinAggregateOutputType | null
+    _max: KnownDeviceMaxAggregateOutputType | null
+  }
+
+  type GetKnownDeviceGroupByPayload<T extends KnownDeviceGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<KnownDeviceGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof KnownDeviceGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], KnownDeviceGroupByOutputType[P]>
+            : GetScalarType<T[P], KnownDeviceGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type KnownDeviceSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    userId?: boolean
+    deviceId?: boolean
+    name?: boolean
+    source?: boolean
+    status?: boolean
+    lastIp?: boolean
+    lastCountry?: boolean
+    lastCity?: boolean
+    firstSeenAt?: boolean
+    lastSeenAt?: boolean
+    reviewedBy?: boolean
+    reviewedAt?: boolean
+  }, ExtArgs["result"]["knownDevice"]>
+
+  export type KnownDeviceSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    userId?: boolean
+    deviceId?: boolean
+    name?: boolean
+    source?: boolean
+    status?: boolean
+    lastIp?: boolean
+    lastCountry?: boolean
+    lastCity?: boolean
+    firstSeenAt?: boolean
+    lastSeenAt?: boolean
+    reviewedBy?: boolean
+    reviewedAt?: boolean
+  }, ExtArgs["result"]["knownDevice"]>
+
+  export type KnownDeviceSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    userId?: boolean
+    deviceId?: boolean
+    name?: boolean
+    source?: boolean
+    status?: boolean
+    lastIp?: boolean
+    lastCountry?: boolean
+    lastCity?: boolean
+    firstSeenAt?: boolean
+    lastSeenAt?: boolean
+    reviewedBy?: boolean
+    reviewedAt?: boolean
+  }, ExtArgs["result"]["knownDevice"]>
+
+  export type KnownDeviceSelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    userId?: boolean
+    deviceId?: boolean
+    name?: boolean
+    source?: boolean
+    status?: boolean
+    lastIp?: boolean
+    lastCountry?: boolean
+    lastCity?: boolean
+    firstSeenAt?: boolean
+    lastSeenAt?: boolean
+    reviewedBy?: boolean
+    reviewedAt?: boolean
+  }
+
+  export type KnownDeviceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "userId" | "deviceId" | "name" | "source" | "status" | "lastIp" | "lastCountry" | "lastCity" | "firstSeenAt" | "lastSeenAt" | "reviewedBy" | "reviewedAt", ExtArgs["result"]["knownDevice"]>
+
+  export type $KnownDevicePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "KnownDevice"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      companyId: string
+      userId: string
+      deviceId: string
+      name: string
+      source: string
+      status: string
+      lastIp: string | null
+      lastCountry: string | null
+      lastCity: string | null
+      firstSeenAt: Date
+      lastSeenAt: Date
+      reviewedBy: string | null
+      reviewedAt: Date | null
+    }, ExtArgs["result"]["knownDevice"]>
+    composites: {}
+  }
+
+  type KnownDeviceGetPayload<S extends boolean | null | undefined | KnownDeviceDefaultArgs> = $Result.GetResult<Prisma.$KnownDevicePayload, S>
+
+  type KnownDeviceCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<KnownDeviceFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: KnownDeviceCountAggregateInputType | true
+    }
+
+  export interface KnownDeviceDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['KnownDevice'], meta: { name: 'KnownDevice' } }
+    /**
+     * Find zero or one KnownDevice that matches the filter.
+     * @param {KnownDeviceFindUniqueArgs} args - Arguments to find a KnownDevice
+     * @example
+     * // Get one KnownDevice
+     * const knownDevice = await prisma.knownDevice.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends KnownDeviceFindUniqueArgs>(args: SelectSubset<T, KnownDeviceFindUniqueArgs<ExtArgs>>): Prisma__KnownDeviceClient<$Result.GetResult<Prisma.$KnownDevicePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one KnownDevice that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {KnownDeviceFindUniqueOrThrowArgs} args - Arguments to find a KnownDevice
+     * @example
+     * // Get one KnownDevice
+     * const knownDevice = await prisma.knownDevice.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends KnownDeviceFindUniqueOrThrowArgs>(args: SelectSubset<T, KnownDeviceFindUniqueOrThrowArgs<ExtArgs>>): Prisma__KnownDeviceClient<$Result.GetResult<Prisma.$KnownDevicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first KnownDevice that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnownDeviceFindFirstArgs} args - Arguments to find a KnownDevice
+     * @example
+     * // Get one KnownDevice
+     * const knownDevice = await prisma.knownDevice.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends KnownDeviceFindFirstArgs>(args?: SelectSubset<T, KnownDeviceFindFirstArgs<ExtArgs>>): Prisma__KnownDeviceClient<$Result.GetResult<Prisma.$KnownDevicePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first KnownDevice that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnownDeviceFindFirstOrThrowArgs} args - Arguments to find a KnownDevice
+     * @example
+     * // Get one KnownDevice
+     * const knownDevice = await prisma.knownDevice.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends KnownDeviceFindFirstOrThrowArgs>(args?: SelectSubset<T, KnownDeviceFindFirstOrThrowArgs<ExtArgs>>): Prisma__KnownDeviceClient<$Result.GetResult<Prisma.$KnownDevicePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more KnownDevices that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnownDeviceFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all KnownDevices
+     * const knownDevices = await prisma.knownDevice.findMany()
+     * 
+     * // Get first 10 KnownDevices
+     * const knownDevices = await prisma.knownDevice.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const knownDeviceWithIdOnly = await prisma.knownDevice.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends KnownDeviceFindManyArgs>(args?: SelectSubset<T, KnownDeviceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KnownDevicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a KnownDevice.
+     * @param {KnownDeviceCreateArgs} args - Arguments to create a KnownDevice.
+     * @example
+     * // Create one KnownDevice
+     * const KnownDevice = await prisma.knownDevice.create({
+     *   data: {
+     *     // ... data to create a KnownDevice
+     *   }
+     * })
+     * 
+     */
+    create<T extends KnownDeviceCreateArgs>(args: SelectSubset<T, KnownDeviceCreateArgs<ExtArgs>>): Prisma__KnownDeviceClient<$Result.GetResult<Prisma.$KnownDevicePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many KnownDevices.
+     * @param {KnownDeviceCreateManyArgs} args - Arguments to create many KnownDevices.
+     * @example
+     * // Create many KnownDevices
+     * const knownDevice = await prisma.knownDevice.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends KnownDeviceCreateManyArgs>(args?: SelectSubset<T, KnownDeviceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many KnownDevices and returns the data saved in the database.
+     * @param {KnownDeviceCreateManyAndReturnArgs} args - Arguments to create many KnownDevices.
+     * @example
+     * // Create many KnownDevices
+     * const knownDevice = await prisma.knownDevice.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many KnownDevices and only return the `id`
+     * const knownDeviceWithIdOnly = await prisma.knownDevice.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends KnownDeviceCreateManyAndReturnArgs>(args?: SelectSubset<T, KnownDeviceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KnownDevicePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a KnownDevice.
+     * @param {KnownDeviceDeleteArgs} args - Arguments to delete one KnownDevice.
+     * @example
+     * // Delete one KnownDevice
+     * const KnownDevice = await prisma.knownDevice.delete({
+     *   where: {
+     *     // ... filter to delete one KnownDevice
+     *   }
+     * })
+     * 
+     */
+    delete<T extends KnownDeviceDeleteArgs>(args: SelectSubset<T, KnownDeviceDeleteArgs<ExtArgs>>): Prisma__KnownDeviceClient<$Result.GetResult<Prisma.$KnownDevicePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one KnownDevice.
+     * @param {KnownDeviceUpdateArgs} args - Arguments to update one KnownDevice.
+     * @example
+     * // Update one KnownDevice
+     * const knownDevice = await prisma.knownDevice.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends KnownDeviceUpdateArgs>(args: SelectSubset<T, KnownDeviceUpdateArgs<ExtArgs>>): Prisma__KnownDeviceClient<$Result.GetResult<Prisma.$KnownDevicePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more KnownDevices.
+     * @param {KnownDeviceDeleteManyArgs} args - Arguments to filter KnownDevices to delete.
+     * @example
+     * // Delete a few KnownDevices
+     * const { count } = await prisma.knownDevice.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends KnownDeviceDeleteManyArgs>(args?: SelectSubset<T, KnownDeviceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more KnownDevices.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnownDeviceUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many KnownDevices
+     * const knownDevice = await prisma.knownDevice.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends KnownDeviceUpdateManyArgs>(args: SelectSubset<T, KnownDeviceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more KnownDevices and returns the data updated in the database.
+     * @param {KnownDeviceUpdateManyAndReturnArgs} args - Arguments to update many KnownDevices.
+     * @example
+     * // Update many KnownDevices
+     * const knownDevice = await prisma.knownDevice.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more KnownDevices and only return the `id`
+     * const knownDeviceWithIdOnly = await prisma.knownDevice.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends KnownDeviceUpdateManyAndReturnArgs>(args: SelectSubset<T, KnownDeviceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KnownDevicePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one KnownDevice.
+     * @param {KnownDeviceUpsertArgs} args - Arguments to update or create a KnownDevice.
+     * @example
+     * // Update or create a KnownDevice
+     * const knownDevice = await prisma.knownDevice.upsert({
+     *   create: {
+     *     // ... data to create a KnownDevice
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the KnownDevice we want to update
+     *   }
+     * })
+     */
+    upsert<T extends KnownDeviceUpsertArgs>(args: SelectSubset<T, KnownDeviceUpsertArgs<ExtArgs>>): Prisma__KnownDeviceClient<$Result.GetResult<Prisma.$KnownDevicePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of KnownDevices.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnownDeviceCountArgs} args - Arguments to filter KnownDevices to count.
+     * @example
+     * // Count the number of KnownDevices
+     * const count = await prisma.knownDevice.count({
+     *   where: {
+     *     // ... the filter for the KnownDevices we want to count
+     *   }
+     * })
+    **/
+    count<T extends KnownDeviceCountArgs>(
+      args?: Subset<T, KnownDeviceCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], KnownDeviceCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a KnownDevice.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnownDeviceAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends KnownDeviceAggregateArgs>(args: Subset<T, KnownDeviceAggregateArgs>): Prisma.PrismaPromise<GetKnownDeviceAggregateType<T>>
+
+    /**
+     * Group by KnownDevice.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KnownDeviceGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends KnownDeviceGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: KnownDeviceGroupByArgs['orderBy'] }
+        : { orderBy?: KnownDeviceGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, KnownDeviceGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetKnownDeviceGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the KnownDevice model
+   */
+  readonly fields: KnownDeviceFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for KnownDevice.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__KnownDeviceClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the KnownDevice model
+   */
+  interface KnownDeviceFieldRefs {
+    readonly id: FieldRef<"KnownDevice", 'String'>
+    readonly companyId: FieldRef<"KnownDevice", 'String'>
+    readonly userId: FieldRef<"KnownDevice", 'String'>
+    readonly deviceId: FieldRef<"KnownDevice", 'String'>
+    readonly name: FieldRef<"KnownDevice", 'String'>
+    readonly source: FieldRef<"KnownDevice", 'String'>
+    readonly status: FieldRef<"KnownDevice", 'String'>
+    readonly lastIp: FieldRef<"KnownDevice", 'String'>
+    readonly lastCountry: FieldRef<"KnownDevice", 'String'>
+    readonly lastCity: FieldRef<"KnownDevice", 'String'>
+    readonly firstSeenAt: FieldRef<"KnownDevice", 'DateTime'>
+    readonly lastSeenAt: FieldRef<"KnownDevice", 'DateTime'>
+    readonly reviewedBy: FieldRef<"KnownDevice", 'String'>
+    readonly reviewedAt: FieldRef<"KnownDevice", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * KnownDevice findUnique
+   */
+  export type KnownDeviceFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnownDevice
+     */
+    select?: KnownDeviceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnownDevice
+     */
+    omit?: KnownDeviceOmit<ExtArgs> | null
+    /**
+     * Filter, which KnownDevice to fetch.
+     */
+    where: KnownDeviceWhereUniqueInput
+  }
+
+  /**
+   * KnownDevice findUniqueOrThrow
+   */
+  export type KnownDeviceFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnownDevice
+     */
+    select?: KnownDeviceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnownDevice
+     */
+    omit?: KnownDeviceOmit<ExtArgs> | null
+    /**
+     * Filter, which KnownDevice to fetch.
+     */
+    where: KnownDeviceWhereUniqueInput
+  }
+
+  /**
+   * KnownDevice findFirst
+   */
+  export type KnownDeviceFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnownDevice
+     */
+    select?: KnownDeviceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnownDevice
+     */
+    omit?: KnownDeviceOmit<ExtArgs> | null
+    /**
+     * Filter, which KnownDevice to fetch.
+     */
+    where?: KnownDeviceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KnownDevices to fetch.
+     */
+    orderBy?: KnownDeviceOrderByWithRelationInput | KnownDeviceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for KnownDevices.
+     */
+    cursor?: KnownDeviceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KnownDevices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KnownDevices.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of KnownDevices.
+     */
+    distinct?: KnownDeviceScalarFieldEnum | KnownDeviceScalarFieldEnum[]
+  }
+
+  /**
+   * KnownDevice findFirstOrThrow
+   */
+  export type KnownDeviceFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnownDevice
+     */
+    select?: KnownDeviceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnownDevice
+     */
+    omit?: KnownDeviceOmit<ExtArgs> | null
+    /**
+     * Filter, which KnownDevice to fetch.
+     */
+    where?: KnownDeviceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KnownDevices to fetch.
+     */
+    orderBy?: KnownDeviceOrderByWithRelationInput | KnownDeviceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for KnownDevices.
+     */
+    cursor?: KnownDeviceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KnownDevices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KnownDevices.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of KnownDevices.
+     */
+    distinct?: KnownDeviceScalarFieldEnum | KnownDeviceScalarFieldEnum[]
+  }
+
+  /**
+   * KnownDevice findMany
+   */
+  export type KnownDeviceFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnownDevice
+     */
+    select?: KnownDeviceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnownDevice
+     */
+    omit?: KnownDeviceOmit<ExtArgs> | null
+    /**
+     * Filter, which KnownDevices to fetch.
+     */
+    where?: KnownDeviceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KnownDevices to fetch.
+     */
+    orderBy?: KnownDeviceOrderByWithRelationInput | KnownDeviceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing KnownDevices.
+     */
+    cursor?: KnownDeviceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KnownDevices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KnownDevices.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of KnownDevices.
+     */
+    distinct?: KnownDeviceScalarFieldEnum | KnownDeviceScalarFieldEnum[]
+  }
+
+  /**
+   * KnownDevice create
+   */
+  export type KnownDeviceCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnownDevice
+     */
+    select?: KnownDeviceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnownDevice
+     */
+    omit?: KnownDeviceOmit<ExtArgs> | null
+    /**
+     * The data needed to create a KnownDevice.
+     */
+    data: XOR<KnownDeviceCreateInput, KnownDeviceUncheckedCreateInput>
+  }
+
+  /**
+   * KnownDevice createMany
+   */
+  export type KnownDeviceCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many KnownDevices.
+     */
+    data: KnownDeviceCreateManyInput | KnownDeviceCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * KnownDevice createManyAndReturn
+   */
+  export type KnownDeviceCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnownDevice
+     */
+    select?: KnownDeviceSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnownDevice
+     */
+    omit?: KnownDeviceOmit<ExtArgs> | null
+    /**
+     * The data used to create many KnownDevices.
+     */
+    data: KnownDeviceCreateManyInput | KnownDeviceCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * KnownDevice update
+   */
+  export type KnownDeviceUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnownDevice
+     */
+    select?: KnownDeviceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnownDevice
+     */
+    omit?: KnownDeviceOmit<ExtArgs> | null
+    /**
+     * The data needed to update a KnownDevice.
+     */
+    data: XOR<KnownDeviceUpdateInput, KnownDeviceUncheckedUpdateInput>
+    /**
+     * Choose, which KnownDevice to update.
+     */
+    where: KnownDeviceWhereUniqueInput
+  }
+
+  /**
+   * KnownDevice updateMany
+   */
+  export type KnownDeviceUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update KnownDevices.
+     */
+    data: XOR<KnownDeviceUpdateManyMutationInput, KnownDeviceUncheckedUpdateManyInput>
+    /**
+     * Filter which KnownDevices to update
+     */
+    where?: KnownDeviceWhereInput
+    /**
+     * Limit how many KnownDevices to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * KnownDevice updateManyAndReturn
+   */
+  export type KnownDeviceUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnownDevice
+     */
+    select?: KnownDeviceSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnownDevice
+     */
+    omit?: KnownDeviceOmit<ExtArgs> | null
+    /**
+     * The data used to update KnownDevices.
+     */
+    data: XOR<KnownDeviceUpdateManyMutationInput, KnownDeviceUncheckedUpdateManyInput>
+    /**
+     * Filter which KnownDevices to update
+     */
+    where?: KnownDeviceWhereInput
+    /**
+     * Limit how many KnownDevices to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * KnownDevice upsert
+   */
+  export type KnownDeviceUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnownDevice
+     */
+    select?: KnownDeviceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnownDevice
+     */
+    omit?: KnownDeviceOmit<ExtArgs> | null
+    /**
+     * The filter to search for the KnownDevice to update in case it exists.
+     */
+    where: KnownDeviceWhereUniqueInput
+    /**
+     * In case the KnownDevice found by the `where` argument doesn't exist, create a new KnownDevice with this data.
+     */
+    create: XOR<KnownDeviceCreateInput, KnownDeviceUncheckedCreateInput>
+    /**
+     * In case the KnownDevice was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<KnownDeviceUpdateInput, KnownDeviceUncheckedUpdateInput>
+  }
+
+  /**
+   * KnownDevice delete
+   */
+  export type KnownDeviceDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnownDevice
+     */
+    select?: KnownDeviceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnownDevice
+     */
+    omit?: KnownDeviceOmit<ExtArgs> | null
+    /**
+     * Filter which KnownDevice to delete.
+     */
+    where: KnownDeviceWhereUniqueInput
+  }
+
+  /**
+   * KnownDevice deleteMany
+   */
+  export type KnownDeviceDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which KnownDevices to delete
+     */
+    where?: KnownDeviceWhereInput
+    /**
+     * Limit how many KnownDevices to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * KnownDevice without action
+   */
+  export type KnownDeviceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KnownDevice
+     */
+    select?: KnownDeviceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KnownDevice
+     */
+    omit?: KnownDeviceOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AccessBlock
+   */
+
+  export type AggregateAccessBlock = {
+    _count: AccessBlockCountAggregateOutputType | null
+    _min: AccessBlockMinAggregateOutputType | null
+    _max: AccessBlockMaxAggregateOutputType | null
+  }
+
+  export type AccessBlockMinAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    type: string | null
+    value: string | null
+    createdBy: string | null
+    createdAt: Date | null
+  }
+
+  export type AccessBlockMaxAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    type: string | null
+    value: string | null
+    createdBy: string | null
+    createdAt: Date | null
+  }
+
+  export type AccessBlockCountAggregateOutputType = {
+    id: number
+    companyId: number
+    type: number
+    value: number
+    createdBy: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type AccessBlockMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    type?: true
+    value?: true
+    createdBy?: true
+    createdAt?: true
+  }
+
+  export type AccessBlockMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    type?: true
+    value?: true
+    createdBy?: true
+    createdAt?: true
+  }
+
+  export type AccessBlockCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    type?: true
+    value?: true
+    createdBy?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type AccessBlockAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AccessBlock to aggregate.
+     */
+    where?: AccessBlockWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AccessBlocks to fetch.
+     */
+    orderBy?: AccessBlockOrderByWithRelationInput | AccessBlockOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AccessBlockWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AccessBlocks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AccessBlocks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AccessBlocks
+    **/
+    _count?: true | AccessBlockCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AccessBlockMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AccessBlockMaxAggregateInputType
+  }
+
+  export type GetAccessBlockAggregateType<T extends AccessBlockAggregateArgs> = {
+        [P in keyof T & keyof AggregateAccessBlock]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAccessBlock[P]>
+      : GetScalarType<T[P], AggregateAccessBlock[P]>
+  }
+
+
+
+
+  export type AccessBlockGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AccessBlockWhereInput
+    orderBy?: AccessBlockOrderByWithAggregationInput | AccessBlockOrderByWithAggregationInput[]
+    by: AccessBlockScalarFieldEnum[] | AccessBlockScalarFieldEnum
+    having?: AccessBlockScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AccessBlockCountAggregateInputType | true
+    _min?: AccessBlockMinAggregateInputType
+    _max?: AccessBlockMaxAggregateInputType
+  }
+
+  export type AccessBlockGroupByOutputType = {
+    id: string
+    companyId: string
+    type: string
+    value: string
+    createdBy: string | null
+    createdAt: Date
+    _count: AccessBlockCountAggregateOutputType | null
+    _min: AccessBlockMinAggregateOutputType | null
+    _max: AccessBlockMaxAggregateOutputType | null
+  }
+
+  type GetAccessBlockGroupByPayload<T extends AccessBlockGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AccessBlockGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AccessBlockGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AccessBlockGroupByOutputType[P]>
+            : GetScalarType<T[P], AccessBlockGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AccessBlockSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    type?: boolean
+    value?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["accessBlock"]>
+
+  export type AccessBlockSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    type?: boolean
+    value?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["accessBlock"]>
+
+  export type AccessBlockSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    type?: boolean
+    value?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["accessBlock"]>
+
+  export type AccessBlockSelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    type?: boolean
+    value?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+  }
+
+  export type AccessBlockOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "type" | "value" | "createdBy" | "createdAt", ExtArgs["result"]["accessBlock"]>
+
+  export type $AccessBlockPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AccessBlock"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      companyId: string
+      type: string
+      value: string
+      createdBy: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["accessBlock"]>
+    composites: {}
+  }
+
+  type AccessBlockGetPayload<S extends boolean | null | undefined | AccessBlockDefaultArgs> = $Result.GetResult<Prisma.$AccessBlockPayload, S>
+
+  type AccessBlockCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AccessBlockFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AccessBlockCountAggregateInputType | true
+    }
+
+  export interface AccessBlockDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AccessBlock'], meta: { name: 'AccessBlock' } }
+    /**
+     * Find zero or one AccessBlock that matches the filter.
+     * @param {AccessBlockFindUniqueArgs} args - Arguments to find a AccessBlock
+     * @example
+     * // Get one AccessBlock
+     * const accessBlock = await prisma.accessBlock.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AccessBlockFindUniqueArgs>(args: SelectSubset<T, AccessBlockFindUniqueArgs<ExtArgs>>): Prisma__AccessBlockClient<$Result.GetResult<Prisma.$AccessBlockPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AccessBlock that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AccessBlockFindUniqueOrThrowArgs} args - Arguments to find a AccessBlock
+     * @example
+     * // Get one AccessBlock
+     * const accessBlock = await prisma.accessBlock.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AccessBlockFindUniqueOrThrowArgs>(args: SelectSubset<T, AccessBlockFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AccessBlockClient<$Result.GetResult<Prisma.$AccessBlockPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AccessBlock that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccessBlockFindFirstArgs} args - Arguments to find a AccessBlock
+     * @example
+     * // Get one AccessBlock
+     * const accessBlock = await prisma.accessBlock.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AccessBlockFindFirstArgs>(args?: SelectSubset<T, AccessBlockFindFirstArgs<ExtArgs>>): Prisma__AccessBlockClient<$Result.GetResult<Prisma.$AccessBlockPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AccessBlock that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccessBlockFindFirstOrThrowArgs} args - Arguments to find a AccessBlock
+     * @example
+     * // Get one AccessBlock
+     * const accessBlock = await prisma.accessBlock.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AccessBlockFindFirstOrThrowArgs>(args?: SelectSubset<T, AccessBlockFindFirstOrThrowArgs<ExtArgs>>): Prisma__AccessBlockClient<$Result.GetResult<Prisma.$AccessBlockPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AccessBlocks that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccessBlockFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AccessBlocks
+     * const accessBlocks = await prisma.accessBlock.findMany()
+     * 
+     * // Get first 10 AccessBlocks
+     * const accessBlocks = await prisma.accessBlock.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const accessBlockWithIdOnly = await prisma.accessBlock.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AccessBlockFindManyArgs>(args?: SelectSubset<T, AccessBlockFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessBlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AccessBlock.
+     * @param {AccessBlockCreateArgs} args - Arguments to create a AccessBlock.
+     * @example
+     * // Create one AccessBlock
+     * const AccessBlock = await prisma.accessBlock.create({
+     *   data: {
+     *     // ... data to create a AccessBlock
+     *   }
+     * })
+     * 
+     */
+    create<T extends AccessBlockCreateArgs>(args: SelectSubset<T, AccessBlockCreateArgs<ExtArgs>>): Prisma__AccessBlockClient<$Result.GetResult<Prisma.$AccessBlockPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AccessBlocks.
+     * @param {AccessBlockCreateManyArgs} args - Arguments to create many AccessBlocks.
+     * @example
+     * // Create many AccessBlocks
+     * const accessBlock = await prisma.accessBlock.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AccessBlockCreateManyArgs>(args?: SelectSubset<T, AccessBlockCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AccessBlocks and returns the data saved in the database.
+     * @param {AccessBlockCreateManyAndReturnArgs} args - Arguments to create many AccessBlocks.
+     * @example
+     * // Create many AccessBlocks
+     * const accessBlock = await prisma.accessBlock.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AccessBlocks and only return the `id`
+     * const accessBlockWithIdOnly = await prisma.accessBlock.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AccessBlockCreateManyAndReturnArgs>(args?: SelectSubset<T, AccessBlockCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessBlockPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AccessBlock.
+     * @param {AccessBlockDeleteArgs} args - Arguments to delete one AccessBlock.
+     * @example
+     * // Delete one AccessBlock
+     * const AccessBlock = await prisma.accessBlock.delete({
+     *   where: {
+     *     // ... filter to delete one AccessBlock
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AccessBlockDeleteArgs>(args: SelectSubset<T, AccessBlockDeleteArgs<ExtArgs>>): Prisma__AccessBlockClient<$Result.GetResult<Prisma.$AccessBlockPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AccessBlock.
+     * @param {AccessBlockUpdateArgs} args - Arguments to update one AccessBlock.
+     * @example
+     * // Update one AccessBlock
+     * const accessBlock = await prisma.accessBlock.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AccessBlockUpdateArgs>(args: SelectSubset<T, AccessBlockUpdateArgs<ExtArgs>>): Prisma__AccessBlockClient<$Result.GetResult<Prisma.$AccessBlockPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AccessBlocks.
+     * @param {AccessBlockDeleteManyArgs} args - Arguments to filter AccessBlocks to delete.
+     * @example
+     * // Delete a few AccessBlocks
+     * const { count } = await prisma.accessBlock.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AccessBlockDeleteManyArgs>(args?: SelectSubset<T, AccessBlockDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AccessBlocks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccessBlockUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AccessBlocks
+     * const accessBlock = await prisma.accessBlock.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AccessBlockUpdateManyArgs>(args: SelectSubset<T, AccessBlockUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AccessBlocks and returns the data updated in the database.
+     * @param {AccessBlockUpdateManyAndReturnArgs} args - Arguments to update many AccessBlocks.
+     * @example
+     * // Update many AccessBlocks
+     * const accessBlock = await prisma.accessBlock.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AccessBlocks and only return the `id`
+     * const accessBlockWithIdOnly = await prisma.accessBlock.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AccessBlockUpdateManyAndReturnArgs>(args: SelectSubset<T, AccessBlockUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessBlockPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AccessBlock.
+     * @param {AccessBlockUpsertArgs} args - Arguments to update or create a AccessBlock.
+     * @example
+     * // Update or create a AccessBlock
+     * const accessBlock = await prisma.accessBlock.upsert({
+     *   create: {
+     *     // ... data to create a AccessBlock
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AccessBlock we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AccessBlockUpsertArgs>(args: SelectSubset<T, AccessBlockUpsertArgs<ExtArgs>>): Prisma__AccessBlockClient<$Result.GetResult<Prisma.$AccessBlockPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AccessBlocks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccessBlockCountArgs} args - Arguments to filter AccessBlocks to count.
+     * @example
+     * // Count the number of AccessBlocks
+     * const count = await prisma.accessBlock.count({
+     *   where: {
+     *     // ... the filter for the AccessBlocks we want to count
+     *   }
+     * })
+    **/
+    count<T extends AccessBlockCountArgs>(
+      args?: Subset<T, AccessBlockCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AccessBlockCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AccessBlock.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccessBlockAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AccessBlockAggregateArgs>(args: Subset<T, AccessBlockAggregateArgs>): Prisma.PrismaPromise<GetAccessBlockAggregateType<T>>
+
+    /**
+     * Group by AccessBlock.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccessBlockGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AccessBlockGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AccessBlockGroupByArgs['orderBy'] }
+        : { orderBy?: AccessBlockGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AccessBlockGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAccessBlockGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AccessBlock model
+   */
+  readonly fields: AccessBlockFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AccessBlock.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AccessBlockClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AccessBlock model
+   */
+  interface AccessBlockFieldRefs {
+    readonly id: FieldRef<"AccessBlock", 'String'>
+    readonly companyId: FieldRef<"AccessBlock", 'String'>
+    readonly type: FieldRef<"AccessBlock", 'String'>
+    readonly value: FieldRef<"AccessBlock", 'String'>
+    readonly createdBy: FieldRef<"AccessBlock", 'String'>
+    readonly createdAt: FieldRef<"AccessBlock", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AccessBlock findUnique
+   */
+  export type AccessBlockFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccessBlock
+     */
+    select?: AccessBlockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccessBlock
+     */
+    omit?: AccessBlockOmit<ExtArgs> | null
+    /**
+     * Filter, which AccessBlock to fetch.
+     */
+    where: AccessBlockWhereUniqueInput
+  }
+
+  /**
+   * AccessBlock findUniqueOrThrow
+   */
+  export type AccessBlockFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccessBlock
+     */
+    select?: AccessBlockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccessBlock
+     */
+    omit?: AccessBlockOmit<ExtArgs> | null
+    /**
+     * Filter, which AccessBlock to fetch.
+     */
+    where: AccessBlockWhereUniqueInput
+  }
+
+  /**
+   * AccessBlock findFirst
+   */
+  export type AccessBlockFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccessBlock
+     */
+    select?: AccessBlockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccessBlock
+     */
+    omit?: AccessBlockOmit<ExtArgs> | null
+    /**
+     * Filter, which AccessBlock to fetch.
+     */
+    where?: AccessBlockWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AccessBlocks to fetch.
+     */
+    orderBy?: AccessBlockOrderByWithRelationInput | AccessBlockOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AccessBlocks.
+     */
+    cursor?: AccessBlockWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AccessBlocks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AccessBlocks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AccessBlocks.
+     */
+    distinct?: AccessBlockScalarFieldEnum | AccessBlockScalarFieldEnum[]
+  }
+
+  /**
+   * AccessBlock findFirstOrThrow
+   */
+  export type AccessBlockFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccessBlock
+     */
+    select?: AccessBlockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccessBlock
+     */
+    omit?: AccessBlockOmit<ExtArgs> | null
+    /**
+     * Filter, which AccessBlock to fetch.
+     */
+    where?: AccessBlockWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AccessBlocks to fetch.
+     */
+    orderBy?: AccessBlockOrderByWithRelationInput | AccessBlockOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AccessBlocks.
+     */
+    cursor?: AccessBlockWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AccessBlocks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AccessBlocks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AccessBlocks.
+     */
+    distinct?: AccessBlockScalarFieldEnum | AccessBlockScalarFieldEnum[]
+  }
+
+  /**
+   * AccessBlock findMany
+   */
+  export type AccessBlockFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccessBlock
+     */
+    select?: AccessBlockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccessBlock
+     */
+    omit?: AccessBlockOmit<ExtArgs> | null
+    /**
+     * Filter, which AccessBlocks to fetch.
+     */
+    where?: AccessBlockWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AccessBlocks to fetch.
+     */
+    orderBy?: AccessBlockOrderByWithRelationInput | AccessBlockOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AccessBlocks.
+     */
+    cursor?: AccessBlockWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AccessBlocks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AccessBlocks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AccessBlocks.
+     */
+    distinct?: AccessBlockScalarFieldEnum | AccessBlockScalarFieldEnum[]
+  }
+
+  /**
+   * AccessBlock create
+   */
+  export type AccessBlockCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccessBlock
+     */
+    select?: AccessBlockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccessBlock
+     */
+    omit?: AccessBlockOmit<ExtArgs> | null
+    /**
+     * The data needed to create a AccessBlock.
+     */
+    data: XOR<AccessBlockCreateInput, AccessBlockUncheckedCreateInput>
+  }
+
+  /**
+   * AccessBlock createMany
+   */
+  export type AccessBlockCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AccessBlocks.
+     */
+    data: AccessBlockCreateManyInput | AccessBlockCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AccessBlock createManyAndReturn
+   */
+  export type AccessBlockCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccessBlock
+     */
+    select?: AccessBlockSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccessBlock
+     */
+    omit?: AccessBlockOmit<ExtArgs> | null
+    /**
+     * The data used to create many AccessBlocks.
+     */
+    data: AccessBlockCreateManyInput | AccessBlockCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AccessBlock update
+   */
+  export type AccessBlockUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccessBlock
+     */
+    select?: AccessBlockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccessBlock
+     */
+    omit?: AccessBlockOmit<ExtArgs> | null
+    /**
+     * The data needed to update a AccessBlock.
+     */
+    data: XOR<AccessBlockUpdateInput, AccessBlockUncheckedUpdateInput>
+    /**
+     * Choose, which AccessBlock to update.
+     */
+    where: AccessBlockWhereUniqueInput
+  }
+
+  /**
+   * AccessBlock updateMany
+   */
+  export type AccessBlockUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AccessBlocks.
+     */
+    data: XOR<AccessBlockUpdateManyMutationInput, AccessBlockUncheckedUpdateManyInput>
+    /**
+     * Filter which AccessBlocks to update
+     */
+    where?: AccessBlockWhereInput
+    /**
+     * Limit how many AccessBlocks to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AccessBlock updateManyAndReturn
+   */
+  export type AccessBlockUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccessBlock
+     */
+    select?: AccessBlockSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccessBlock
+     */
+    omit?: AccessBlockOmit<ExtArgs> | null
+    /**
+     * The data used to update AccessBlocks.
+     */
+    data: XOR<AccessBlockUpdateManyMutationInput, AccessBlockUncheckedUpdateManyInput>
+    /**
+     * Filter which AccessBlocks to update
+     */
+    where?: AccessBlockWhereInput
+    /**
+     * Limit how many AccessBlocks to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AccessBlock upsert
+   */
+  export type AccessBlockUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccessBlock
+     */
+    select?: AccessBlockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccessBlock
+     */
+    omit?: AccessBlockOmit<ExtArgs> | null
+    /**
+     * The filter to search for the AccessBlock to update in case it exists.
+     */
+    where: AccessBlockWhereUniqueInput
+    /**
+     * In case the AccessBlock found by the `where` argument doesn't exist, create a new AccessBlock with this data.
+     */
+    create: XOR<AccessBlockCreateInput, AccessBlockUncheckedCreateInput>
+    /**
+     * In case the AccessBlock was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AccessBlockUpdateInput, AccessBlockUncheckedUpdateInput>
+  }
+
+  /**
+   * AccessBlock delete
+   */
+  export type AccessBlockDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccessBlock
+     */
+    select?: AccessBlockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccessBlock
+     */
+    omit?: AccessBlockOmit<ExtArgs> | null
+    /**
+     * Filter which AccessBlock to delete.
+     */
+    where: AccessBlockWhereUniqueInput
+  }
+
+  /**
+   * AccessBlock deleteMany
+   */
+  export type AccessBlockDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AccessBlocks to delete
+     */
+    where?: AccessBlockWhereInput
+    /**
+     * Limit how many AccessBlocks to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AccessBlock without action
+   */
+  export type AccessBlockDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccessBlock
+     */
+    select?: AccessBlockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccessBlock
+     */
+    omit?: AccessBlockOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -59227,6 +61604,7 @@ export namespace Prisma {
     username: 'username',
     password: 'password',
     url: 'url',
+    signInWith: 'signInWith',
     notes: 'notes',
     folderId: 'folderId',
     companyId: 'companyId',
@@ -59429,6 +61807,10 @@ export namespace Prisma {
     details: 'details',
     ipAddress: 'ipAddress',
     userAgent: 'userAgent',
+    country: 'country',
+    city: 'city',
+    source: 'source',
+    deviceId: 'deviceId',
     status: 'status',
     createdAt: 'createdAt'
   };
@@ -59848,6 +62230,38 @@ export namespace Prisma {
   };
 
   export type ScheduledReportScalarFieldEnum = (typeof ScheduledReportScalarFieldEnum)[keyof typeof ScheduledReportScalarFieldEnum]
+
+
+  export const KnownDeviceScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    userId: 'userId',
+    deviceId: 'deviceId',
+    name: 'name',
+    source: 'source',
+    status: 'status',
+    lastIp: 'lastIp',
+    lastCountry: 'lastCountry',
+    lastCity: 'lastCity',
+    firstSeenAt: 'firstSeenAt',
+    lastSeenAt: 'lastSeenAt',
+    reviewedBy: 'reviewedBy',
+    reviewedAt: 'reviewedAt'
+  };
+
+  export type KnownDeviceScalarFieldEnum = (typeof KnownDeviceScalarFieldEnum)[keyof typeof KnownDeviceScalarFieldEnum]
+
+
+  export const AccessBlockScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    type: 'type',
+    value: 'value',
+    createdBy: 'createdBy',
+    createdAt: 'createdAt'
+  };
+
+  export type AccessBlockScalarFieldEnum = (typeof AccessBlockScalarFieldEnum)[keyof typeof AccessBlockScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -60681,6 +63095,7 @@ export namespace Prisma {
     username?: StringFilter<"Password"> | string
     password?: StringFilter<"Password"> | string
     url?: StringNullableFilter<"Password"> | string | null
+    signInWith?: StringNullableFilter<"Password"> | string | null
     notes?: StringNullableFilter<"Password"> | string | null
     folderId?: StringNullableFilter<"Password"> | string | null
     companyId?: StringNullableFilter<"Password"> | string | null
@@ -60711,6 +63126,7 @@ export namespace Prisma {
     username?: SortOrder
     password?: SortOrder
     url?: SortOrderInput | SortOrder
+    signInWith?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
     folderId?: SortOrderInput | SortOrder
     companyId?: SortOrderInput | SortOrder
@@ -60744,6 +63160,7 @@ export namespace Prisma {
     username?: StringFilter<"Password"> | string
     password?: StringFilter<"Password"> | string
     url?: StringNullableFilter<"Password"> | string | null
+    signInWith?: StringNullableFilter<"Password"> | string | null
     notes?: StringNullableFilter<"Password"> | string | null
     folderId?: StringNullableFilter<"Password"> | string | null
     companyId?: StringNullableFilter<"Password"> | string | null
@@ -60774,6 +63191,7 @@ export namespace Prisma {
     username?: SortOrder
     password?: SortOrder
     url?: SortOrderInput | SortOrder
+    signInWith?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
     folderId?: SortOrderInput | SortOrder
     companyId?: SortOrderInput | SortOrder
@@ -60800,6 +63218,7 @@ export namespace Prisma {
     username?: StringWithAggregatesFilter<"Password"> | string
     password?: StringWithAggregatesFilter<"Password"> | string
     url?: StringNullableWithAggregatesFilter<"Password"> | string | null
+    signInWith?: StringNullableWithAggregatesFilter<"Password"> | string | null
     notes?: StringNullableWithAggregatesFilter<"Password"> | string | null
     folderId?: StringNullableWithAggregatesFilter<"Password"> | string | null
     companyId?: StringNullableWithAggregatesFilter<"Password"> | string | null
@@ -61771,6 +64190,10 @@ export namespace Prisma {
     details?: JsonNullableFilter<"AuditLog">
     ipAddress?: StringNullableFilter<"AuditLog"> | string | null
     userAgent?: StringNullableFilter<"AuditLog"> | string | null
+    country?: StringNullableFilter<"AuditLog"> | string | null
+    city?: StringNullableFilter<"AuditLog"> | string | null
+    source?: StringNullableFilter<"AuditLog"> | string | null
+    deviceId?: StringNullableFilter<"AuditLog"> | string | null
     status?: EnumAuditStatusFilter<"AuditLog"> | $Enums.AuditStatus
     createdAt?: DateTimeFilter<"AuditLog"> | Date | string
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
@@ -61787,6 +64210,10 @@ export namespace Prisma {
     details?: SortOrderInput | SortOrder
     ipAddress?: SortOrderInput | SortOrder
     userAgent?: SortOrderInput | SortOrder
+    country?: SortOrderInput | SortOrder
+    city?: SortOrderInput | SortOrder
+    source?: SortOrderInput | SortOrder
+    deviceId?: SortOrderInput | SortOrder
     status?: SortOrder
     createdAt?: SortOrder
     user?: UserOrderByWithRelationInput
@@ -61806,6 +64233,10 @@ export namespace Prisma {
     details?: JsonNullableFilter<"AuditLog">
     ipAddress?: StringNullableFilter<"AuditLog"> | string | null
     userAgent?: StringNullableFilter<"AuditLog"> | string | null
+    country?: StringNullableFilter<"AuditLog"> | string | null
+    city?: StringNullableFilter<"AuditLog"> | string | null
+    source?: StringNullableFilter<"AuditLog"> | string | null
+    deviceId?: StringNullableFilter<"AuditLog"> | string | null
     status?: EnumAuditStatusFilter<"AuditLog"> | $Enums.AuditStatus
     createdAt?: DateTimeFilter<"AuditLog"> | Date | string
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
@@ -61822,6 +64253,10 @@ export namespace Prisma {
     details?: SortOrderInput | SortOrder
     ipAddress?: SortOrderInput | SortOrder
     userAgent?: SortOrderInput | SortOrder
+    country?: SortOrderInput | SortOrder
+    city?: SortOrderInput | SortOrder
+    source?: SortOrderInput | SortOrder
+    deviceId?: SortOrderInput | SortOrder
     status?: SortOrder
     createdAt?: SortOrder
     _count?: AuditLogCountOrderByAggregateInput
@@ -61842,6 +64277,10 @@ export namespace Prisma {
     details?: JsonNullableWithAggregatesFilter<"AuditLog">
     ipAddress?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
     userAgent?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+    country?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+    city?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+    source?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+    deviceId?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
     status?: EnumAuditStatusWithAggregatesFilter<"AuditLog"> | $Enums.AuditStatus
     createdAt?: DateTimeWithAggregatesFilter<"AuditLog"> | Date | string
   }
@@ -64004,6 +66443,162 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"ScheduledReport"> | Date | string
   }
 
+  export type KnownDeviceWhereInput = {
+    AND?: KnownDeviceWhereInput | KnownDeviceWhereInput[]
+    OR?: KnownDeviceWhereInput[]
+    NOT?: KnownDeviceWhereInput | KnownDeviceWhereInput[]
+    id?: StringFilter<"KnownDevice"> | string
+    companyId?: StringFilter<"KnownDevice"> | string
+    userId?: StringFilter<"KnownDevice"> | string
+    deviceId?: StringFilter<"KnownDevice"> | string
+    name?: StringFilter<"KnownDevice"> | string
+    source?: StringFilter<"KnownDevice"> | string
+    status?: StringFilter<"KnownDevice"> | string
+    lastIp?: StringNullableFilter<"KnownDevice"> | string | null
+    lastCountry?: StringNullableFilter<"KnownDevice"> | string | null
+    lastCity?: StringNullableFilter<"KnownDevice"> | string | null
+    firstSeenAt?: DateTimeFilter<"KnownDevice"> | Date | string
+    lastSeenAt?: DateTimeFilter<"KnownDevice"> | Date | string
+    reviewedBy?: StringNullableFilter<"KnownDevice"> | string | null
+    reviewedAt?: DateTimeNullableFilter<"KnownDevice"> | Date | string | null
+  }
+
+  export type KnownDeviceOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    userId?: SortOrder
+    deviceId?: SortOrder
+    name?: SortOrder
+    source?: SortOrder
+    status?: SortOrder
+    lastIp?: SortOrderInput | SortOrder
+    lastCountry?: SortOrderInput | SortOrder
+    lastCity?: SortOrderInput | SortOrder
+    firstSeenAt?: SortOrder
+    lastSeenAt?: SortOrder
+    reviewedBy?: SortOrderInput | SortOrder
+    reviewedAt?: SortOrderInput | SortOrder
+  }
+
+  export type KnownDeviceWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    companyId_userId_deviceId?: KnownDeviceCompanyIdUserIdDeviceIdCompoundUniqueInput
+    AND?: KnownDeviceWhereInput | KnownDeviceWhereInput[]
+    OR?: KnownDeviceWhereInput[]
+    NOT?: KnownDeviceWhereInput | KnownDeviceWhereInput[]
+    companyId?: StringFilter<"KnownDevice"> | string
+    userId?: StringFilter<"KnownDevice"> | string
+    deviceId?: StringFilter<"KnownDevice"> | string
+    name?: StringFilter<"KnownDevice"> | string
+    source?: StringFilter<"KnownDevice"> | string
+    status?: StringFilter<"KnownDevice"> | string
+    lastIp?: StringNullableFilter<"KnownDevice"> | string | null
+    lastCountry?: StringNullableFilter<"KnownDevice"> | string | null
+    lastCity?: StringNullableFilter<"KnownDevice"> | string | null
+    firstSeenAt?: DateTimeFilter<"KnownDevice"> | Date | string
+    lastSeenAt?: DateTimeFilter<"KnownDevice"> | Date | string
+    reviewedBy?: StringNullableFilter<"KnownDevice"> | string | null
+    reviewedAt?: DateTimeNullableFilter<"KnownDevice"> | Date | string | null
+  }, "id" | "companyId_userId_deviceId">
+
+  export type KnownDeviceOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    userId?: SortOrder
+    deviceId?: SortOrder
+    name?: SortOrder
+    source?: SortOrder
+    status?: SortOrder
+    lastIp?: SortOrderInput | SortOrder
+    lastCountry?: SortOrderInput | SortOrder
+    lastCity?: SortOrderInput | SortOrder
+    firstSeenAt?: SortOrder
+    lastSeenAt?: SortOrder
+    reviewedBy?: SortOrderInput | SortOrder
+    reviewedAt?: SortOrderInput | SortOrder
+    _count?: KnownDeviceCountOrderByAggregateInput
+    _max?: KnownDeviceMaxOrderByAggregateInput
+    _min?: KnownDeviceMinOrderByAggregateInput
+  }
+
+  export type KnownDeviceScalarWhereWithAggregatesInput = {
+    AND?: KnownDeviceScalarWhereWithAggregatesInput | KnownDeviceScalarWhereWithAggregatesInput[]
+    OR?: KnownDeviceScalarWhereWithAggregatesInput[]
+    NOT?: KnownDeviceScalarWhereWithAggregatesInput | KnownDeviceScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"KnownDevice"> | string
+    companyId?: StringWithAggregatesFilter<"KnownDevice"> | string
+    userId?: StringWithAggregatesFilter<"KnownDevice"> | string
+    deviceId?: StringWithAggregatesFilter<"KnownDevice"> | string
+    name?: StringWithAggregatesFilter<"KnownDevice"> | string
+    source?: StringWithAggregatesFilter<"KnownDevice"> | string
+    status?: StringWithAggregatesFilter<"KnownDevice"> | string
+    lastIp?: StringNullableWithAggregatesFilter<"KnownDevice"> | string | null
+    lastCountry?: StringNullableWithAggregatesFilter<"KnownDevice"> | string | null
+    lastCity?: StringNullableWithAggregatesFilter<"KnownDevice"> | string | null
+    firstSeenAt?: DateTimeWithAggregatesFilter<"KnownDevice"> | Date | string
+    lastSeenAt?: DateTimeWithAggregatesFilter<"KnownDevice"> | Date | string
+    reviewedBy?: StringNullableWithAggregatesFilter<"KnownDevice"> | string | null
+    reviewedAt?: DateTimeNullableWithAggregatesFilter<"KnownDevice"> | Date | string | null
+  }
+
+  export type AccessBlockWhereInput = {
+    AND?: AccessBlockWhereInput | AccessBlockWhereInput[]
+    OR?: AccessBlockWhereInput[]
+    NOT?: AccessBlockWhereInput | AccessBlockWhereInput[]
+    id?: StringFilter<"AccessBlock"> | string
+    companyId?: StringFilter<"AccessBlock"> | string
+    type?: StringFilter<"AccessBlock"> | string
+    value?: StringFilter<"AccessBlock"> | string
+    createdBy?: StringNullableFilter<"AccessBlock"> | string | null
+    createdAt?: DateTimeFilter<"AccessBlock"> | Date | string
+  }
+
+  export type AccessBlockOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    type?: SortOrder
+    value?: SortOrder
+    createdBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AccessBlockWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    companyId_type_value?: AccessBlockCompanyIdTypeValueCompoundUniqueInput
+    AND?: AccessBlockWhereInput | AccessBlockWhereInput[]
+    OR?: AccessBlockWhereInput[]
+    NOT?: AccessBlockWhereInput | AccessBlockWhereInput[]
+    companyId?: StringFilter<"AccessBlock"> | string
+    type?: StringFilter<"AccessBlock"> | string
+    value?: StringFilter<"AccessBlock"> | string
+    createdBy?: StringNullableFilter<"AccessBlock"> | string | null
+    createdAt?: DateTimeFilter<"AccessBlock"> | Date | string
+  }, "id" | "companyId_type_value">
+
+  export type AccessBlockOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    type?: SortOrder
+    value?: SortOrder
+    createdBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: AccessBlockCountOrderByAggregateInput
+    _max?: AccessBlockMaxOrderByAggregateInput
+    _min?: AccessBlockMinOrderByAggregateInput
+  }
+
+  export type AccessBlockScalarWhereWithAggregatesInput = {
+    AND?: AccessBlockScalarWhereWithAggregatesInput | AccessBlockScalarWhereWithAggregatesInput[]
+    OR?: AccessBlockScalarWhereWithAggregatesInput[]
+    NOT?: AccessBlockScalarWhereWithAggregatesInput | AccessBlockScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AccessBlock"> | string
+    companyId?: StringWithAggregatesFilter<"AccessBlock"> | string
+    type?: StringWithAggregatesFilter<"AccessBlock"> | string
+    value?: StringWithAggregatesFilter<"AccessBlock"> | string
+    createdBy?: StringNullableWithAggregatesFilter<"AccessBlock"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"AccessBlock"> | Date | string
+  }
+
   export type CompanyCreateInput = {
     id?: string
     name: string
@@ -64689,6 +67284,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     strength?: $Enums.PasswordStrength
     hasTotp?: boolean
@@ -64715,6 +67311,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     folderId?: string | null
     companyId?: string | null
@@ -64741,6 +67338,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     strength?: EnumPasswordStrengthFieldUpdateOperationsInput | $Enums.PasswordStrength
     hasTotp?: BoolFieldUpdateOperationsInput | boolean
@@ -64767,6 +67365,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     folderId?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -64793,6 +67392,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     folderId?: string | null
     companyId?: string | null
@@ -64813,6 +67413,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     strength?: EnumPasswordStrengthFieldUpdateOperationsInput | $Enums.PasswordStrength
     hasTotp?: BoolFieldUpdateOperationsInput | boolean
@@ -64829,6 +67430,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     folderId?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -65832,6 +68434,10 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     ipAddress?: string | null
     userAgent?: string | null
+    country?: string | null
+    city?: string | null
+    source?: string | null
+    deviceId?: string | null
     status?: $Enums.AuditStatus
     createdAt?: Date | string
     user?: UserCreateNestedOneWithoutAuditLogsInput
@@ -65848,6 +68454,10 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     ipAddress?: string | null
     userAgent?: string | null
+    country?: string | null
+    city?: string | null
+    source?: string | null
+    deviceId?: string | null
     status?: $Enums.AuditStatus
     createdAt?: Date | string
   }
@@ -65860,6 +68470,10 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumAuditStatusFieldUpdateOperationsInput | $Enums.AuditStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutAuditLogsNestedInput
@@ -65876,6 +68490,10 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumAuditStatusFieldUpdateOperationsInput | $Enums.AuditStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -65890,6 +68508,10 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     ipAddress?: string | null
     userAgent?: string | null
+    country?: string | null
+    city?: string | null
+    source?: string | null
+    deviceId?: string | null
     status?: $Enums.AuditStatus
     createdAt?: Date | string
   }
@@ -65902,6 +68524,10 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumAuditStatusFieldUpdateOperationsInput | $Enums.AuditStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -65916,6 +68542,10 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumAuditStatusFieldUpdateOperationsInput | $Enums.AuditStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -68246,6 +70876,188 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type KnownDeviceCreateInput = {
+    id?: string
+    companyId: string
+    userId: string
+    deviceId: string
+    name: string
+    source: string
+    status?: string
+    lastIp?: string | null
+    lastCountry?: string | null
+    lastCity?: string | null
+    firstSeenAt?: Date | string
+    lastSeenAt?: Date | string
+    reviewedBy?: string | null
+    reviewedAt?: Date | string | null
+  }
+
+  export type KnownDeviceUncheckedCreateInput = {
+    id?: string
+    companyId: string
+    userId: string
+    deviceId: string
+    name: string
+    source: string
+    status?: string
+    lastIp?: string | null
+    lastCountry?: string | null
+    lastCity?: string | null
+    firstSeenAt?: Date | string
+    lastSeenAt?: Date | string
+    reviewedBy?: string | null
+    reviewedAt?: Date | string | null
+  }
+
+  export type KnownDeviceUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    deviceId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    lastIp?: NullableStringFieldUpdateOperationsInput | string | null
+    lastCountry?: NullableStringFieldUpdateOperationsInput | string | null
+    lastCity?: NullableStringFieldUpdateOperationsInput | string | null
+    firstSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type KnownDeviceUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    deviceId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    lastIp?: NullableStringFieldUpdateOperationsInput | string | null
+    lastCountry?: NullableStringFieldUpdateOperationsInput | string | null
+    lastCity?: NullableStringFieldUpdateOperationsInput | string | null
+    firstSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type KnownDeviceCreateManyInput = {
+    id?: string
+    companyId: string
+    userId: string
+    deviceId: string
+    name: string
+    source: string
+    status?: string
+    lastIp?: string | null
+    lastCountry?: string | null
+    lastCity?: string | null
+    firstSeenAt?: Date | string
+    lastSeenAt?: Date | string
+    reviewedBy?: string | null
+    reviewedAt?: Date | string | null
+  }
+
+  export type KnownDeviceUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    deviceId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    lastIp?: NullableStringFieldUpdateOperationsInput | string | null
+    lastCountry?: NullableStringFieldUpdateOperationsInput | string | null
+    lastCity?: NullableStringFieldUpdateOperationsInput | string | null
+    firstSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type KnownDeviceUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    deviceId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    lastIp?: NullableStringFieldUpdateOperationsInput | string | null
+    lastCountry?: NullableStringFieldUpdateOperationsInput | string | null
+    lastCity?: NullableStringFieldUpdateOperationsInput | string | null
+    firstSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type AccessBlockCreateInput = {
+    id?: string
+    companyId: string
+    type: string
+    value: string
+    createdBy?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AccessBlockUncheckedCreateInput = {
+    id?: string
+    companyId: string
+    type: string
+    value: string
+    createdBy?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AccessBlockUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AccessBlockUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AccessBlockCreateManyInput = {
+    id?: string
+    companyId: string
+    type: string
+    value: string
+    createdBy?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AccessBlockUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AccessBlockUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -69094,6 +71906,7 @@ export namespace Prisma {
     username?: SortOrder
     password?: SortOrder
     url?: SortOrder
+    signInWith?: SortOrder
     notes?: SortOrder
     folderId?: SortOrder
     companyId?: SortOrder
@@ -69114,6 +71927,7 @@ export namespace Prisma {
     username?: SortOrder
     password?: SortOrder
     url?: SortOrder
+    signInWith?: SortOrder
     notes?: SortOrder
     folderId?: SortOrder
     companyId?: SortOrder
@@ -69134,6 +71948,7 @@ export namespace Prisma {
     username?: SortOrder
     password?: SortOrder
     url?: SortOrder
+    signInWith?: SortOrder
     notes?: SortOrder
     folderId?: SortOrder
     companyId?: SortOrder
@@ -69736,6 +72551,10 @@ export namespace Prisma {
     details?: SortOrder
     ipAddress?: SortOrder
     userAgent?: SortOrder
+    country?: SortOrder
+    city?: SortOrder
+    source?: SortOrder
+    deviceId?: SortOrder
     status?: SortOrder
     createdAt?: SortOrder
   }
@@ -69749,6 +72568,10 @@ export namespace Prisma {
     resourceId?: SortOrder
     ipAddress?: SortOrder
     userAgent?: SortOrder
+    country?: SortOrder
+    city?: SortOrder
+    source?: SortOrder
+    deviceId?: SortOrder
     status?: SortOrder
     createdAt?: SortOrder
   }
@@ -69762,6 +72585,10 @@ export namespace Prisma {
     resourceId?: SortOrder
     ipAddress?: SortOrder
     userAgent?: SortOrder
+    country?: SortOrder
+    city?: SortOrder
+    source?: SortOrder
+    deviceId?: SortOrder
     status?: SortOrder
     createdAt?: SortOrder
   }
@@ -71042,6 +73869,96 @@ export namespace Prisma {
 
   export type ScheduledReportSumOrderByAggregateInput = {
     runCount?: SortOrder
+  }
+
+  export type KnownDeviceCompanyIdUserIdDeviceIdCompoundUniqueInput = {
+    companyId: string
+    userId: string
+    deviceId: string
+  }
+
+  export type KnownDeviceCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    userId?: SortOrder
+    deviceId?: SortOrder
+    name?: SortOrder
+    source?: SortOrder
+    status?: SortOrder
+    lastIp?: SortOrder
+    lastCountry?: SortOrder
+    lastCity?: SortOrder
+    firstSeenAt?: SortOrder
+    lastSeenAt?: SortOrder
+    reviewedBy?: SortOrder
+    reviewedAt?: SortOrder
+  }
+
+  export type KnownDeviceMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    userId?: SortOrder
+    deviceId?: SortOrder
+    name?: SortOrder
+    source?: SortOrder
+    status?: SortOrder
+    lastIp?: SortOrder
+    lastCountry?: SortOrder
+    lastCity?: SortOrder
+    firstSeenAt?: SortOrder
+    lastSeenAt?: SortOrder
+    reviewedBy?: SortOrder
+    reviewedAt?: SortOrder
+  }
+
+  export type KnownDeviceMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    userId?: SortOrder
+    deviceId?: SortOrder
+    name?: SortOrder
+    source?: SortOrder
+    status?: SortOrder
+    lastIp?: SortOrder
+    lastCountry?: SortOrder
+    lastCity?: SortOrder
+    firstSeenAt?: SortOrder
+    lastSeenAt?: SortOrder
+    reviewedBy?: SortOrder
+    reviewedAt?: SortOrder
+  }
+
+  export type AccessBlockCompanyIdTypeValueCompoundUniqueInput = {
+    companyId: string
+    type: string
+    value: string
+  }
+
+  export type AccessBlockCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    type?: SortOrder
+    value?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AccessBlockMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    type?: SortOrder
+    value?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AccessBlockMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    type?: SortOrder
+    value?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type UserCreateNestedManyWithoutCompanyInput = {
@@ -76712,6 +79629,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     strength?: $Enums.PasswordStrength
     hasTotp?: boolean
@@ -76737,6 +79655,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     folderId?: string | null
     strength?: $Enums.PasswordStrength
@@ -76774,6 +79693,10 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     ipAddress?: string | null
     userAgent?: string | null
+    country?: string | null
+    city?: string | null
+    source?: string | null
+    deviceId?: string | null
     status?: $Enums.AuditStatus
     createdAt?: Date | string
     user?: UserCreateNestedOneWithoutAuditLogsInput
@@ -76788,6 +79711,10 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     ipAddress?: string | null
     userAgent?: string | null
+    country?: string | null
+    city?: string | null
+    source?: string | null
+    deviceId?: string | null
     status?: $Enums.AuditStatus
     createdAt?: Date | string
   }
@@ -77559,6 +80486,7 @@ export namespace Prisma {
     username?: StringFilter<"Password"> | string
     password?: StringFilter<"Password"> | string
     url?: StringNullableFilter<"Password"> | string | null
+    signInWith?: StringNullableFilter<"Password"> | string | null
     notes?: StringNullableFilter<"Password"> | string | null
     folderId?: StringNullableFilter<"Password"> | string | null
     companyId?: StringNullableFilter<"Password"> | string | null
@@ -77602,6 +80530,10 @@ export namespace Prisma {
     details?: JsonNullableFilter<"AuditLog">
     ipAddress?: StringNullableFilter<"AuditLog"> | string | null
     userAgent?: StringNullableFilter<"AuditLog"> | string | null
+    country?: StringNullableFilter<"AuditLog"> | string | null
+    city?: StringNullableFilter<"AuditLog"> | string | null
+    source?: StringNullableFilter<"AuditLog"> | string | null
+    deviceId?: StringNullableFilter<"AuditLog"> | string | null
     status?: EnumAuditStatusFilter<"AuditLog"> | $Enums.AuditStatus
     createdAt?: DateTimeFilter<"AuditLog"> | Date | string
   }
@@ -77777,6 +80709,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     strength?: $Enums.PasswordStrength
     hasTotp?: boolean
@@ -77802,6 +80735,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     folderId?: string | null
     companyId?: string | null
@@ -77891,6 +80825,10 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     ipAddress?: string | null
     userAgent?: string | null
+    country?: string | null
+    city?: string | null
+    source?: string | null
+    deviceId?: string | null
     status?: $Enums.AuditStatus
     createdAt?: Date | string
     company?: CompanyCreateNestedOneWithoutAuditLogsInput
@@ -77905,6 +80843,10 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     ipAddress?: string | null
     userAgent?: string | null
+    country?: string | null
+    city?: string | null
+    source?: string | null
+    deviceId?: string | null
     status?: $Enums.AuditStatus
     createdAt?: Date | string
   }
@@ -81784,6 +84726,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     strength?: $Enums.PasswordStrength
     hasTotp?: boolean
@@ -81809,6 +84752,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     folderId?: string | null
     companyId?: string | null
@@ -81973,6 +84917,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     strength?: EnumPasswordStrengthFieldUpdateOperationsInput | $Enums.PasswordStrength
     hasTotp?: BoolFieldUpdateOperationsInput | boolean
@@ -81998,6 +84943,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     folderId?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -82152,6 +85098,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     strength?: $Enums.PasswordStrength
     hasTotp?: boolean
@@ -82177,6 +85124,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     folderId?: string | null
     companyId?: string | null
@@ -82464,6 +85412,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     strength?: EnumPasswordStrengthFieldUpdateOperationsInput | $Enums.PasswordStrength
     hasTotp?: BoolFieldUpdateOperationsInput | boolean
@@ -82489,6 +85438,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     folderId?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -82960,6 +85910,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     strength?: $Enums.PasswordStrength
     hasTotp?: boolean
@@ -82985,6 +85936,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     folderId?: string | null
     companyId?: string | null
@@ -83290,6 +86242,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     strength?: $Enums.PasswordStrength
     hasTotp?: boolean
@@ -83315,6 +86268,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     folderId?: string | null
     companyId?: string | null
@@ -83516,6 +86470,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     strength?: EnumPasswordStrengthFieldUpdateOperationsInput | $Enums.PasswordStrength
     hasTotp?: BoolFieldUpdateOperationsInput | boolean
@@ -83541,6 +86496,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     folderId?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -83805,6 +86761,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     strength?: $Enums.PasswordStrength
     hasTotp?: boolean
@@ -83830,6 +86787,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     companyId?: string | null
     strength?: $Enums.PasswordStrength
@@ -84070,6 +87028,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     strength?: $Enums.PasswordStrength
     hasTotp?: boolean
@@ -84095,6 +87054,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     folderId?: string | null
     companyId?: string | null
@@ -84284,6 +87244,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     strength?: EnumPasswordStrengthFieldUpdateOperationsInput | $Enums.PasswordStrength
     hasTotp?: BoolFieldUpdateOperationsInput | boolean
@@ -84309,6 +87270,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     folderId?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -84494,6 +87456,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     strength?: $Enums.PasswordStrength
     hasTotp?: boolean
@@ -84519,6 +87482,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     folderId?: string | null
     companyId?: string | null
@@ -84707,6 +87671,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     strength?: EnumPasswordStrengthFieldUpdateOperationsInput | $Enums.PasswordStrength
     hasTotp?: BoolFieldUpdateOperationsInput | boolean
@@ -84732,6 +87697,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     folderId?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -85691,6 +88657,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     strength?: $Enums.PasswordStrength
     hasTotp?: boolean
@@ -85716,6 +88683,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     folderId?: string | null
     companyId?: string | null
@@ -85780,6 +88748,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     strength?: EnumPasswordStrengthFieldUpdateOperationsInput | $Enums.PasswordStrength
     hasTotp?: BoolFieldUpdateOperationsInput | boolean
@@ -85805,6 +88774,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     folderId?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -94795,6 +97765,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     folderId?: string | null
     strength?: $Enums.PasswordStrength
@@ -94817,6 +97788,10 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     ipAddress?: string | null
     userAgent?: string | null
+    country?: string | null
+    city?: string | null
+    source?: string | null
+    deviceId?: string | null
     status?: $Enums.AuditStatus
     createdAt?: Date | string
   }
@@ -95601,6 +98576,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     strength?: EnumPasswordStrengthFieldUpdateOperationsInput | $Enums.PasswordStrength
     hasTotp?: BoolFieldUpdateOperationsInput | boolean
@@ -95626,6 +98602,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     folderId?: NullableStringFieldUpdateOperationsInput | string | null
     strength?: EnumPasswordStrengthFieldUpdateOperationsInput | $Enums.PasswordStrength
@@ -95651,6 +98628,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     folderId?: NullableStringFieldUpdateOperationsInput | string | null
     strength?: EnumPasswordStrengthFieldUpdateOperationsInput | $Enums.PasswordStrength
@@ -95672,6 +98650,10 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumAuditStatusFieldUpdateOperationsInput | $Enums.AuditStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutAuditLogsNestedInput
@@ -95686,6 +98668,10 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumAuditStatusFieldUpdateOperationsInput | $Enums.AuditStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -95699,6 +98685,10 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumAuditStatusFieldUpdateOperationsInput | $Enums.AuditStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -95835,6 +98825,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     folderId?: string | null
     companyId?: string | null
@@ -95873,6 +98864,10 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     ipAddress?: string | null
     userAgent?: string | null
+    country?: string | null
+    city?: string | null
+    source?: string | null
+    deviceId?: string | null
     status?: $Enums.AuditStatus
     createdAt?: Date | string
   }
@@ -96302,6 +99297,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     strength?: EnumPasswordStrengthFieldUpdateOperationsInput | $Enums.PasswordStrength
     hasTotp?: BoolFieldUpdateOperationsInput | boolean
@@ -96327,6 +99323,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     folderId?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -96352,6 +99349,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     folderId?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -96421,6 +99419,10 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumAuditStatusFieldUpdateOperationsInput | $Enums.AuditStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneWithoutAuditLogsNestedInput
@@ -96435,6 +99437,10 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumAuditStatusFieldUpdateOperationsInput | $Enums.AuditStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -96448,6 +99454,10 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumAuditStatusFieldUpdateOperationsInput | $Enums.AuditStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -98089,6 +101099,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     folderId?: string | null
     companyId?: string | null
@@ -98122,6 +101133,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     strength?: EnumPasswordStrengthFieldUpdateOperationsInput | $Enums.PasswordStrength
     hasTotp?: BoolFieldUpdateOperationsInput | boolean
@@ -98147,6 +101159,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     folderId?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -98172,6 +101185,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     folderId?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -98244,6 +101258,7 @@ export namespace Prisma {
     username: string
     password: string
     url?: string | null
+    signInWith?: string | null
     notes?: string | null
     companyId?: string | null
     strength?: $Enums.PasswordStrength
@@ -98300,6 +101315,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     strength?: EnumPasswordStrengthFieldUpdateOperationsInput | $Enums.PasswordStrength
     hasTotp?: BoolFieldUpdateOperationsInput | boolean
@@ -98325,6 +101341,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
     strength?: EnumPasswordStrengthFieldUpdateOperationsInput | $Enums.PasswordStrength
@@ -98350,6 +101367,7 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     url?: NullableStringFieldUpdateOperationsInput | string | null
+    signInWith?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: NullableStringFieldUpdateOperationsInput | string | null
     strength?: EnumPasswordStrengthFieldUpdateOperationsInput | $Enums.PasswordStrength

@@ -18,6 +18,7 @@ import QRCode from "react-qr-code"
 import { trpc } from "@/trpc/client"
 import { decryptPasswordClient } from "@/lib/client-crypto"
 import { authenticator } from "otplib"
+import { useAccessRefused } from "@/hooks/use-access-refused"
 
 interface PasswordQrDialogProps {
   passwordId: string | null
@@ -30,10 +31,12 @@ export function PasswordQrDialog({ passwordId, open, onOpenChange }: PasswordQrD
   const { copy: copyToClipboard } = useClipboard()
   const { user } = useCurrentUser()
 
-  const { data: password, isLoading: isPasswordLoading } = trpc.passwords.getById.useQuery(
+  const { data: password, isLoading: isPasswordLoading, error: accessError } = trpc.passwords.getById.useQuery(
     { id: passwordId! },
     { enabled: !!passwordId && open }
   )
+
+  useAccessRefused(accessError)
 
   const [decryptedData, setDecryptedData] = React.useState<{
     username?: string
@@ -123,8 +126,11 @@ export function PasswordQrDialog({ passwordId, open, onOpenChange }: PasswordQrD
       totpCode && `TOTP Code: ${totpCode}`
     ].filter(Boolean).join('\n')
 
-    await copyToClipboard(text)
-    toast.success(t("qrCodeDataCopied"))
+    await copyToClipboard(text, {
+      resourceId: passwordId ?? undefined,
+      actionType: "copy_password",
+      successMessage: t("qrCodeDataCopied"),
+    })
   }
 
   return (

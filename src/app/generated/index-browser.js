@@ -190,6 +190,7 @@ exports.Prisma.PasswordScalarFieldEnum = {
   username: 'username',
   password: 'password',
   url: 'url',
+  signInWith: 'signInWith',
   notes: 'notes',
   folderId: 'folderId',
   companyId: 'companyId',
@@ -353,6 +354,10 @@ exports.Prisma.AuditLogScalarFieldEnum = {
   details: 'details',
   ipAddress: 'ipAddress',
   userAgent: 'userAgent',
+  country: 'country',
+  city: 'city',
+  source: 'source',
+  deviceId: 'deviceId',
   status: 'status',
   createdAt: 'createdAt'
 };
@@ -693,6 +698,32 @@ exports.Prisma.ScheduledReportScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.KnownDeviceScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  userId: 'userId',
+  deviceId: 'deviceId',
+  name: 'name',
+  source: 'source',
+  status: 'status',
+  lastIp: 'lastIp',
+  lastCountry: 'lastCountry',
+  lastCity: 'lastCity',
+  firstSeenAt: 'firstSeenAt',
+  lastSeenAt: 'lastSeenAt',
+  reviewedBy: 'reviewedBy',
+  reviewedAt: 'reviewedAt'
+};
+
+exports.Prisma.AccessBlockScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  type: 'type',
+  value: 'value',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -818,7 +849,9 @@ exports.Prisma.ModelName = {
   DataDeletionRequest: 'DataDeletionRequest',
   Report: 'Report',
   ReportTemplate: 'ReportTemplate',
-  ScheduledReport: 'ScheduledReport'
+  ScheduledReport: 'ScheduledReport',
+  KnownDevice: 'KnownDevice',
+  AccessBlock: 'AccessBlock'
 };
 
 /**

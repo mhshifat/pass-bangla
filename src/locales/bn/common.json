@@ -1,4 +1,128 @@
 {
+  "securityAnalytics": {
+    "title": "নিরাপত্তা বিশ্লেষণ",
+    "empty": "এই সময়ে কিছু নেই",
+    "visitor": "লিংক দর্শক",
+    "client": "অ্যাপ",
+    "allClients": "সব অ্যাপ",
+    "period": "সময়কাল",
+    "source": {
+      "web": "ওয়েব",
+      "extension": "এক্সটেনশন",
+      "mobile": "মোবাইল"
+    },
+    "range": {
+      "7d": "৭ দিন",
+      "30d": "৩০ দিন",
+      "90d": "৯০ দিন",
+      "12m": "১২ মাস"
+    },
+    "group": {
+      "day": "দিন",
+      "month": "মাস"
+    },
+    "approvedOnly": "শুধু অনুমোদিত ডিভাইস",
+    "approvedOnlyHint": "সম্প্রতি ব্যবহৃত ডিভাইস অনুমোদিত থাকবে।",
+    "readOnly": "শুধু সুপার অ্যাডমিন এটি বদলাতে পারেন।",
+    "waiting_one": "{{count}}টি ডিভাইস অপেক্ষায়",
+    "waiting_other": "{{count}}টি ডিভাইস অপেক্ষায়",
+    "type": {
+      "copied": "কপি",
+      "viewed": "দেখা",
+      "changed": "পরিবর্তন",
+      "shared": "শেয়ার",
+      "exported": "এক্সপোর্ট",
+      "signin": "সাইন-ইন",
+      "blocked": "ব্লক"
+    },
+    "reach_one": "সক্রিয় ব্যক্তি: {{people}} · দেশ: {{countries}}",
+    "reach": "সক্রিয় ব্যক্তি: {{people}} · দেশ: {{countries}}",
+    "alert": {
+      "send": "{{name}} {{value}} অন্য অ্যাপে পাঠিয়েছেন",
+      "country": "{{name}}: নতুন দেশ, {{value}}",
+      "volume": "{{name}}: এক দিনে {{value}}টি পাসওয়ার্ড খোলা",
+      "export": "{{name}} ডেটা এক্সপোর্ট করেছেন ({{value}})",
+      "failed": "{{name}}: {{value}} বার ভুল পাসওয়ার্ড দেওয়া হয়েছে"
+    },
+    "tab": {
+      "activity": "কার্যকলাপ",
+      "people": "ব্যক্তি",
+      "items": "পাসওয়ার্ড",
+      "locations": "অবস্থান",
+      "devices": "ডিভাইস",
+      "blocks": "ব্লকলিস্ট"
+    },
+    "col": {
+      "when": "কখন",
+      "who": "কে",
+      "what": "কী",
+      "item": "আইটেম",
+      "where": "কোথায়",
+      "device": "ডিভাইস",
+      "countries": "দেশ",
+      "last": "শেষ দেখা",
+      "events": "ঘটনা",
+      "status": "অবস্থা",
+      "type": "ধরন",
+      "by": "করেছেন"
+    },
+    "unknownPlace": "অজানা অবস্থান",
+    "events_one": "{{count}}টি ঘটনা",
+    "events_other": "{{count}}টি ঘটনা",
+    "itemCount_one": "{{count}}টি আইটেম",
+    "itemCount_other": "{{count}}টি আইটেম",
+    "previous": "আগের",
+    "next": "পরের",
+    "block": "ব্লক করুন",
+    "unblock": "আনব্লক",
+    "blockIp": "IP ব্লক",
+    "blockCountry": "দেশ ব্লক",
+    "blockedDone": "ব্লক হয়েছে",
+    "approve": "অনুমোদন",
+    "thisDevice": "এই ডিভাইস",
+    "outdated": "সর্বশেষ অ্যাপ প্রয়োজন",
+    "status": {
+      "APPROVED": "অনুমোদিত",
+      "PENDING": "যাচাই হয়নি",
+      "BLOCKED": "ব্লক"
+    },
+    "blockType": {
+      "USER": "ব্যক্তি",
+      "IP": "IP / রেঞ্জ",
+      "COUNTRY": "দেশ"
+    },
+    "field": {
+      "password": "পাসওয়ার্ড",
+      "username": "ইউজারনেম",
+      "totp": "ওয়ান-টাইম কোড",
+      "url": "ওয়েবসাইট",
+      "notes": "নোট"
+    },
+    "action": {
+      "PASSWORD_COPIED": "কপি করা",
+      "PASSWORD_AUTOFILLED": "অটোফিল",
+      "PASSWORD_VIEWED": "খোলা",
+      "TOTP_VIEWED": "ওয়ান-টাইম কোড নেওয়া",
+      "PASSWORD_SENT": "অন্য অ্যাপে পাঠানো",
+      "PASSWORD_EXPORTED": "পাসওয়ার্ড এক্সপোর্ট",
+      "AUDIT_LOG_EXPORTED": "কার্যকলাপ লগ এক্সপোর্ট",
+      "PASSWORD_CREATED": "যোগ করা",
+      "PASSWORD_UPDATED": "সম্পাদনা",
+      "PASSWORD_DELETED": "মুছে ফেলা",
+      "PASSWORD_IMPORTED": "ইমপোর্ট",
+      "PASSWORD_SHARED": "টিমে শেয়ার",
+      "PASSWORD_SHARE_ACCESSED": "শেয়ার লিংক খোলা",
+      "LOGIN_SUCCESS": "সাইন-ইন",
+      "LOGIN_FAILED": "সাইন-ইন ব্যর্থ",
+      "ACCESS_BLOCKED": "অ্যাক্সেস প্রত্যাখ্যাত",
+      "ACCESS_BLOCK_ADDED": "ব্লক যোগ",
+      "ACCESS_BLOCK_REMOVED": "ব্লক সরানো",
+      "ACCESS_RULE_UPDATED": "অ্যাক্সেস নিয়ম পরিবর্তন",
+      "DEVICE_APPROVED": "ডিভাইস অনুমোদন",
+      "DEVICE_BLOCKED": "ডিভাইস ব্লক",
+      "SECURITY_ALERT_SENT": "সতর্কতা ইমেইল পাঠানো হয়েছে"
+    }
+  },
   "common": {
     "cancel": "বাতিল",
     "continue": "চালিয়ে যান",
@@ -347,6 +471,8 @@
     "deleteError": "ব্যবহারকারী মুছতে ব্যর্থ"
   },
   "passwords": {
+    "signInWithProvider": "{{provider}} দিয়ে সাইন ইন",
+    "signInMethod": "সাইন-ইন পদ্ধতি",
     "title": "পাসওয়ার্ড",
     "description": "সমস্ত সংরক্ষিত পাসওয়ার্ড পরিচালনা এবং সংগঠিত করুন",
     "addPassword": "পাসওয়ার্ড যোগ করুন",
@@ -673,6 +799,9 @@
       "loadFiltersError": "এক্সপোর্ট ফিল্টার লোড করতে ব্যর্থ"
     },
     "bulk": {
+      "signInDescription": "{{count}}টি লগইন এভাবে সাইন ইন করবে। সংরক্ষিত পাসওয়ার্ড ইতিহাসে থাকবে।",
+      "signInSuccess": "{{count}}টি লগইন আপডেট হয়েছে",
+      "convert": "রূপান্তর করুন",
       "selected": "{{count}} নির্বাচিত",
       "selected_plural": "{{count}} নির্বাচিত",
       "clearSelection": "নির্বাচন সাফ করুন",

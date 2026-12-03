@@ -47,15 +47,20 @@ function accessiblePasswordWhere(ctx: DashboardCtx, now: Date): Prisma.PasswordW
 
 function getStrengthCounts(ctx: DashboardCtx) {
   return once(ctx, "strength", async () => {
-    const groups = await prisma.password.groupBy({
-      by: ["strength"],
-      where: accessiblePasswordWhere(ctx, new Date()),
-      _count: { _all: true },
-    })
+    const where = accessiblePasswordWhere(ctx, new Date())
+    const [groups, providerLogins] = await Promise.all([
+      prisma.password.groupBy({
+        by: ["strength"],
+        where: { AND: [where, { signInWith: null }] },
+        _count: { _all: true },
+      }),
+      // "Sign in with …" logins count as entries but have no password to grade
+      prisma.password.count({ where: { AND: [where, { signInWith: { not: null } }] } }),
+    ])
     const count = (strength: string) =>
       groups.find((group) => group.strength === strength)?._count._all ?? 0
     return {
-      total: groups.reduce((sum, group) => sum + group._count._all, 0),
+      total: groups.reduce((sum, group) => sum + group._count._all, providerLogins),
       weak: count("WEAK"),
       medium: count("MEDIUM"),
       strong: count("STRONG"),

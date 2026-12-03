@@ -174,6 +174,7 @@ model Password {
   username   String
   password   String // Encrypted
   url        String?
+  signInWith String? // google | github | …: signed in through that account, no password
   notes      String?
   folderId   String?
   companyId  String? // Company for multi-tenant isolation
@@ -463,6 +464,10 @@ model AuditLog {
   details    Json?
   ipAddress  String?
   userAgent  String?
+  country    String? // ISO country code of the request
+  city       String?
+  source     String? // web | extension | mobile
+  deviceId   String? // KnownDevice.deviceId of the request
   status     AuditStatus @default(SUCCESS)
   createdAt  DateTime    @default(now())
 
@@ -483,6 +488,7 @@ model AuditLog {
   @@index([companyId, action, createdAt])
   @@index([userId, action, createdAt])
   @@index([resourceId, action, createdAt])
+  @@index([companyId, deviceId])
 }
 
 model AuditLogArchive {
@@ -1086,4 +1092,37 @@ model ScheduledReport {
   @@index([companyId])
   @@index([isActive])
   @@index([nextRunAt])
+}
+
+// A browser, extension install or phone seen reading passwords
+model KnownDevice {
+  id          String    @id @default(cuid())
+  companyId   String
+  userId      String
+  deviceId    String
+  name        String
+  source      String // web | extension | mobile
+  status      String    @default("PENDING") // PENDING | APPROVED | BLOCKED
+  lastIp      String?
+  lastCountry String?
+  lastCity    String?
+  firstSeenAt DateTime  @default(now())
+  lastSeenAt  DateTime  @default(now())
+  reviewedBy  String?
+  reviewedAt  DateTime?
+
+  @@unique([companyId, userId, deviceId])
+  @@index([companyId, lastSeenAt])
+}
+
+// Admin block on password access
+model AccessBlock {
+  id        String   @id @default(cuid())
+  companyId String
+  type      String // USER | IP | COUNTRY
+  value     String
+  createdBy String?
+  createdAt DateTime @default(now())
+
+  @@unique([companyId, type, value])
 }

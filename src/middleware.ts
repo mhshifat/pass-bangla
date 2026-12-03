@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
+import { DEVICE_COOKIE } from "@/lib/device-id"
 
 /**
  * Extract subdomain from request hostname
@@ -71,6 +72,17 @@ export async function middleware(req: NextRequest) {
     },
   })
   
+  // Stable id for this browser, used by the access log and device approval
+  if (!req.cookies.get(DEVICE_COOKIE)) {
+    response.cookies.set(DEVICE_COOKIE, crypto.randomUUID(), {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 60 * 60 * 24 * 400,
+      path: "/",
+    })
+  }
+
   // Preserve subdomain header in response
   response.headers.set("x-subdomain", subdomain || "")
   

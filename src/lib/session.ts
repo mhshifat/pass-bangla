@@ -185,6 +185,7 @@ export async function createSession(
   const payload = { userId, email, isLoggedIn: true, mfaVerified, mfaSetupRequired, mfaRequired: finalMfaRequired };
   const token = await new SignJWT(payload)
     .setProtectedHeader({ alg: "HS256" })
+    .setJti(crypto.randomUUID()) // two sign-ins in one second must not share a token
     .setExpirationTime(expirationTime)
     .sign(secret)
 

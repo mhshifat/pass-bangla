@@ -1,4 +1,128 @@
 {
+  "securityAnalytics": {
+    "title": "Security Analytics",
+    "empty": "Nothing in this period",
+    "visitor": "Link visitor",
+    "client": "App",
+    "allClients": "All apps",
+    "period": "Period",
+    "source": {
+      "web": "Web",
+      "extension": "Extension",
+      "mobile": "Mobile"
+    },
+    "range": {
+      "7d": "7 days",
+      "30d": "30 days",
+      "90d": "90 days",
+      "12m": "12 months"
+    },
+    "group": {
+      "day": "Day",
+      "month": "Month"
+    },
+    "approvedOnly": "Approved devices only",
+    "approvedOnlyHint": "Recently used devices stay approved.",
+    "readOnly": "Only a super admin can change this.",
+    "waiting_one": "{{count}} device waiting",
+    "waiting_other": "{{count}} devices waiting",
+    "type": {
+      "copied": "Copied",
+      "viewed": "Viewed",
+      "changed": "Changed",
+      "shared": "Shared",
+      "exported": "Exported",
+      "signin": "Sign-ins",
+      "blocked": "Blocked"
+    },
+    "reach_one": "People active: {{people}} · Countries: {{countries}}",
+    "reach": "People active: {{people}} · Countries: {{countries}}",
+    "alert": {
+      "send": "{{name}} sent {{value}} to another app",
+      "country": "{{name}}: new country, {{value}}",
+      "volume": "{{name}}: {{value}} passwords opened in a day",
+      "export": "{{name}} exported data ({{value}})",
+      "failed": "{{name}}: {{value}} wrong password attempts"
+    },
+    "tab": {
+      "activity": "Activity",
+      "people": "People",
+      "items": "Passwords",
+      "locations": "Locations",
+      "devices": "Devices",
+      "blocks": "Blocklist"
+    },
+    "col": {
+      "when": "When",
+      "who": "Who",
+      "what": "What",
+      "item": "Item",
+      "where": "Where",
+      "device": "Device",
+      "countries": "Countries",
+      "last": "Last seen",
+      "events": "Events",
+      "status": "Status",
+      "type": "Type",
+      "by": "By"
+    },
+    "unknownPlace": "Unknown location",
+    "events_one": "{{count}} event",
+    "events_other": "{{count}} events",
+    "itemCount_one": "{{count}} item",
+    "itemCount_other": "{{count}} items",
+    "previous": "Previous",
+    "next": "Next",
+    "block": "Block",
+    "unblock": "Unblock",
+    "blockIp": "Block IP",
+    "blockCountry": "Block country",
+    "blockedDone": "Blocked",
+    "approve": "Approve",
+    "thisDevice": "This device",
+    "outdated": "Needs the latest app",
+    "status": {
+      "APPROVED": "Approved",
+      "PENDING": "Not reviewed",
+      "BLOCKED": "Blocked"
+    },
+    "blockType": {
+      "USER": "Person",
+      "IP": "IP / range",
+      "COUNTRY": "Country"
+    },
+    "field": {
+      "password": "Password",
+      "username": "Username",
+      "totp": "One-time code",
+      "url": "Website",
+      "notes": "Notes"
+    },
+    "action": {
+      "PASSWORD_COPIED": "Copied",
+      "PASSWORD_AUTOFILLED": "Autofilled",
+      "PASSWORD_VIEWED": "Opened",
+      "TOTP_VIEWED": "Got one-time code",
+      "PASSWORD_SENT": "Sent to another app",
+      "PASSWORD_EXPORTED": "Exported passwords",
+      "AUDIT_LOG_EXPORTED": "Exported activity log",
+      "PASSWORD_CREATED": "Added",
+      "PASSWORD_UPDATED": "Edited",
+      "PASSWORD_DELETED": "Deleted",
+      "PASSWORD_IMPORTED": "Imported",
+      "PASSWORD_SHARED": "Shared with team",
+      "PASSWORD_SHARE_ACCESSED": "Opened share link",
+      "LOGIN_SUCCESS": "Signed in",
+      "LOGIN_FAILED": "Failed sign-in",
+      "ACCESS_BLOCKED": "Access refused",
+      "ACCESS_BLOCK_ADDED": "Added a block",
+      "ACCESS_BLOCK_REMOVED": "Removed a block",
+      "ACCESS_RULE_UPDATED": "Changed access rule",
+      "DEVICE_APPROVED": "Approved a device",
+      "DEVICE_BLOCKED": "Blocked a device",
+      "SECURITY_ALERT_SENT": "Warning emailed"
+    }
+  },
   "common": {
     "cancel": "Cancel",
     "continue": "Continue",
@@ -349,6 +473,8 @@
     "deleteError": "Failed to delete user"
   },
   "passwords": {
+    "signInWithProvider": "Sign in with {{provider}}",
+    "signInMethod": "Sign-in method",
     "title": "Passwords",
     "description": "Manage and organize all stored passwords",
     "addPassword": "Add Password",
@@ -675,6 +801,9 @@
       "loadFiltersError": "Failed to load export filters"
     },
     "bulk": {
+      "signInDescription": "{{count}} logins will sign in this way. Saved passwords move to history.",
+      "signInSuccess": "{{count}} logins updated",
+      "convert": "Convert",
       "selected": "{{count}} selected",
       "selected_plural": "{{count}} selected",
       "clearSelection": "Clear Selection",

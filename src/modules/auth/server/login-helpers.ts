@@ -134,15 +134,14 @@ export async function authenticateWithPassword({
   const isValid = user.password ? await verifyPassword(password, user.password) : false
 
   if (!isValid) {
-    await prisma.auditLog.create({
-      data: {
-        userId: user.id,
-        action: "LOGIN_FAILED",
-        resource: "User",
-        resourceId: user.id,
-        status: "FAILED",
-        details: user.password ? "Invalid password" : "No password set for user",
-      },
+    await createAuditLog({
+      userId: user.id,
+      companyId,
+      action: "LOGIN_FAILED",
+      resource: "User",
+      resourceId: user.id,
+      status: "FAILED",
+      details: user.password ? "Invalid password" : "No password set for user",
     })
     throw new TRPCError({
       code: "UNAUTHORIZED",
@@ -326,6 +325,7 @@ export async function createExtensionSession(params: ExtensionSessionParams) {
     mfaRequired: params.mfaRequired,
   })
     .setProtectedHeader({ alg: "HS256" })
+    .setJti(crypto.randomUUID()) // two sign-ins in one second must not share a token
     .setExpirationTime(`${timeoutMinutes}m`)
     .sign(secret)
 

@@ -1,4 +1,5 @@
 import prisma from "@/lib/prisma"
+import { passwordProcedure } from "@/modules/passwords/server/password-procedure"
 import { createTRPCRouter, protectedProcedure } from "@/trpc/init"
 import z from "zod"
 import { TRPCError } from "@trpc/server"
@@ -725,7 +726,7 @@ export const teamsRouter = createTRPCRouter({
       return { passwords }
     }),
 
-  sharePasswordWithTeam: protectedProcedure("password.share")
+  sharePasswordWithTeam: passwordProcedure("password.share", "share")
     .input(
       z.object({
         passwordId: idSchema,
@@ -826,7 +827,7 @@ export const teamsRouter = createTRPCRouter({
       }
     }),
 
-  updateTeamPasswordShare: protectedProcedure("password.share")
+  updateTeamPasswordShare: passwordProcedure("password.share", "share")
     .input(
       z.object({
         shareId: idSchema,
@@ -878,7 +879,7 @@ export const teamsRouter = createTRPCRouter({
       }
     }),
 
-  removeTeamPasswordShare: protectedProcedure("password.share")
+  removeTeamPasswordShare: passwordProcedure("password.share", "share")
     .input(
       z.object({
         shareId: idSchema,

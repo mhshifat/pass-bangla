@@ -32,6 +32,8 @@ import { trpc } from "@/trpc/client"
 import { PasswordFormDialog } from "@/modules/passwords/client/password-form-dialog"
 import { usePermissions } from "@/hooks/use-permissions"
 import { KeyboardShortcuts } from "./keyboard-shortcuts"
+import { createPasswordAction } from "@/app/admin/passwords/actions"
+import { toast } from "sonner"
 
 interface CommandPaletteProps {
   open: boolean
@@ -46,6 +48,11 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const [debouncedQuery, setDebouncedQuery] = React.useState("")
   const [isCreatePasswordOpen, setIsCreatePasswordOpen] = React.useState(false)
   const [isShortcutsOpen, setIsShortcutsOpen] = React.useState(false)
+  const [createState, createAction, isCreating] = React.useActionState(createPasswordAction, null)
+
+  React.useEffect(() => {
+    if (createState?.success) toast.success(`${t("passwords.addPassword")} ${t("common.success").toLowerCase()}`)
+  }, [createState, t])
 
   // Fetch recent passwords
   const { data: recentPasswords } = trpc.quickActions.recentPasswords.useQuery(
@@ -316,6 +323,9 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
         open={isCreatePasswordOpen}
         onOpenChange={setIsCreatePasswordOpen}
         mode="create"
+        formAction={createAction}
+        isPending={isCreating}
+        state={createState}
       />
 
       {/* Keyboard Shortcuts Dialog */}

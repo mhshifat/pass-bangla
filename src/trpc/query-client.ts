@@ -18,7 +18,9 @@ export function makeQueryClient() {
         // just by switching tabs or briefly losing connection.
         refetchOnWindowFocus: false,
         refetchOnReconnect: false,
-        retry: 1,
+        // A refused password access stays refused; retrying only logs it twice
+        retry: (failures, error) =>
+          (error as { data?: { code?: string } }).data?.code !== 'PRECONDITION_FAILED' && failures < 1,
       },
       dehydrate: {
         serializeData: superjson.serialize,

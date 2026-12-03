@@ -766,14 +766,14 @@ export const usersRouter = createTRPCRouter({
       }
 
       // Create audit log for email sent
-      await prisma.auditLog.create({
-        data: {
-          action: "EMAIL_SENT",
-          resource: "User",
-          userId: input.userId,
-          resourceId: null,
-          details: `Email sent to ${user.email}: ${input.subject}`,
-        },
+      const { createAuditLog } = await import("@/lib/audit-log")
+      await createAuditLog({
+        action: "EMAIL_SENT",
+        resource: "User",
+        userId: ctx.userId,
+        companyId: ctx.companyId,
+        resourceId: input.userId,
+        details: `Email sent to ${user.email}: ${input.subject}`,
       })
 
       return { success: true }

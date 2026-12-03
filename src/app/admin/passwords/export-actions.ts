@@ -33,7 +33,7 @@ type ServerActionResult = {
 
 export async function exportPasswordsAction(
   options: ExportOptions
-): Promise<ExportResult & { correlationId?: string }> {
+): Promise<ExportResult & { correlationId?: string; refused?: string }> {
   const correlationId = generateCorrelationId()
   try {
     const trpc = await serverTrpc()
@@ -43,6 +43,9 @@ export async function exportPasswordsAction(
   } catch (error: unknown) {
     if (isRedirectError(error)) throw error
     logError(correlationId, error, { action: "exportPasswordsAction" })
+    if (error instanceof TRPCError && error.code === "PRECONDITION_FAILED") {
+      return { content: "", mimeType: "", fileExtension: "", count: 0, refused: error.message } as ExportResult & { refused: string }
+    }
     if (error instanceof TRPCError) {
       throw new Error(`${error.message} (ID: ${correlationId})`)
     }

@@ -43,7 +43,9 @@ import { toggleFavoriteAction } from "@/app/admin/passwords/favorite-actions"
 import { removePasswordShareAction } from "@/app/admin/passwords/unshare-actions"
 import { useRouter } from "next/navigation"
 import { useTranslation } from "react-i18next"
+import { providerName, type SignInProvider } from "@/lib/sign-in-providers"
 import { useClipboard } from "@/hooks/use-clipboard"
+import { useAccessRefused } from "@/hooks/use-access-refused"
 import { usePasswordDecryption } from "@/hooks/use-password-decryption"
 import { showErrorFromException } from "@/lib/error-toast"
 import { cn } from "@/lib/utils"
@@ -103,12 +105,14 @@ export function PasswordDetailsDialog({
   const [selectedTagIds, setSelectedTagIds] = React.useState<string[]>([])
 
   // Fetch password details with decrypted password
-  const { data: passwordData, isLoading, refetch: refetchPasswordData } = trpc.passwords.getById.useQuery(
+  const { data: passwordData, isLoading, error: accessError, refetch: refetchPasswordData } = trpc.passwords.getById.useQuery(
     { id: password?.id || "" },
     {
       enabled: open && !!password?.id,
     }
   )
+
+  useAccessRefused(accessError)
 
   const utils = trpc.useUtils()
 
@@ -255,10 +259,12 @@ export function PasswordDetailsDialog({
     }
     setCopyingField("totp")
     try {
-      await navigator.clipboard.writeText(totpCode)
-      toast.success(t("clipboard.totpCopied"))
-    } catch (error) {
-      showErrorFromException(error, t("clipboard.copyFailed"))
+      await copyToClipboard(totpCode, {
+        resourceId: password?.id || "",
+        resourceType: "password",
+        actionType: "copy_totp",
+        successMessage: t("clipboard.totpCopied"),
+      })
     } finally {
       setCopyingField(null)
     }
@@ -511,6 +517,16 @@ export function PasswordDetailsDialog({
               </div>
             </div>
 
+            {passwordData?.signInWith ? (
+              <div className="grid grid-cols-3 items-center gap-4">
+                <span className="text-sm font-medium">Password:</span>
+                <div className="col-span-2">
+                  <Badge variant="outline">
+                    {t("passwords.signInWithProvider", { provider: providerName(passwordData.signInWith) })}
+                  </Badge>
+                </div>
+              </div>
+            ) : (
             <div className="grid grid-cols-3 items-center gap-4">
               <span className="text-sm font-medium">Password:</span>
               <div className="col-span-2 flex flex-col gap-2">
@@ -566,6 +582,7 @@ export function PasswordDetailsDialog({
                 )}
               </div>
             </div>
+            )}
 
             {displayPassword.url && (
               <div className="grid grid-cols-3 items-center gap-4">
@@ -650,6 +667,7 @@ export function PasswordDetailsDialog({
                             name: passwordData.name,
                             username: passwordData.username,
                             password: finalDecryptedPassword, // Use decrypted password for update
+                            signInWith: passwordData.signInWith as SignInProvider | null,
                             url: passwordData.url || null,
                             folderId: passwordData.folderId || null,
                             notes: passwordData.notes || null,
@@ -717,10 +735,12 @@ export function PasswordDetailsDialog({
               </div>
             </div>
 
+            {!passwordData?.signInWith && (
             <div className="grid grid-cols-3 items-center gap-4">
               <span className="text-sm font-medium">Strength:</span>
               <div className="col-span-2">{getStrengthBadge(displayPassword.strength)}</div>
             </div>
+            )}
 
 
             {displayPassword.shared && (
@@ -808,7 +828,7 @@ export function PasswordDetailsDialog({
               </>
             )}
 
-            {isOwner && hasPermission("password.edit") && (
+            {isOwner && !passwordData?.signInWith && hasPermission("password.edit") && (
               <>
                 <Separator />
                 <div className="space-y-2">
@@ -943,7 +963,7 @@ export function PasswordDetailsDialog({
         </div>
         <DialogFooter className="px-6 py-4 border-t flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0">
           <div className="flex flex-wrap gap-2">
-            {hasPermission("password.view") && isOwner && (
+            {hasPermission("password.view") && isOwner && !passwordData?.signInWith && (
               <>
                 <Button
                   variant="outline"

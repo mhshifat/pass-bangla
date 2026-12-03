@@ -27,6 +27,7 @@ import { PasswordDetailsDialog } from "@/modules/passwords/client/password-detai
 import { Skeleton } from "@/components/ui/skeleton"
 import { useCurrentUser } from "@/hooks/use-current-user"
 import { showErrorFromException } from "@/lib/error-toast"
+import { useClipboard } from "@/hooks/use-clipboard"
 
 export function DuplicatesPageClient() {
   const { t } = useTranslation()
@@ -72,6 +73,7 @@ export function DuplicatesPageClient() {
 
   const { user: currentUser } = useCurrentUser()
   const utils = trpc.useUtils()
+  const { copy } = useClipboard()
 
   const handleResolve = (passwordIds: string[], keepPasswordId?: string) => {
     setSelectedGroup({ passwordIds, keepPasswordId })
@@ -91,8 +93,11 @@ export function DuplicatesPageClient() {
     try {
       const result = await utils.passwords.getPassword.fetch({ id: passwordId })
       if (!result?.password) return
-      await navigator.clipboard.writeText(result.password)
-      toast.success(t("passwords.duplicates.passwordCopied"))
+      await copy(result.password, {
+        resourceId: passwordId,
+        actionType: "copy_password",
+        successMessage: t("passwords.duplicates.passwordCopied"),
+      })
     } catch (error) { showErrorFromException(error, t("passwords.passwordCopyFailed")) }
   }
 

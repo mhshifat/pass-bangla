@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { useTranslation } from "react-i18next"
+import { providerName } from "@/lib/sign-in-providers"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -76,6 +77,7 @@ export interface Password {
   name: string
   username: string
   url?: string | null
+  signInWith?: string | null
   folder: string | null
   strength: "strong" | "medium" | "weak"
   shared: boolean
@@ -125,6 +127,7 @@ function PasswordCell({ passwordId }: { passwordId: string }) {
     setIsBusy(true)
     try {
       const result = await refetch()
+      if (result.error) throw result.error
       if (result.data?.password) {
         let passwordToCopy = result.data.password
         
@@ -159,7 +162,6 @@ function PasswordCell({ passwordId }: { passwordId: string }) {
           resourceId: passwordId,
           resourceType: "password",
           actionType: "copy_password",
-          logToAudit: false, // getPassword already recorded this access
           successMessage: t("clipboard.passwordCopied"),
         })
       }
@@ -189,6 +191,15 @@ function PasswordCell({ passwordId }: { passwordId: string }) {
   )
 }
 
+function ProviderBadge({ provider }: { provider: string }) {
+  const { t } = useTranslation()
+  return (
+    <Badge variant="outline" className="whitespace-nowrap">
+      {t("passwords.signInWithProvider", { provider: providerName(provider) })}
+    </Badge>
+  )
+}
+
 // Component to handle TOTP copy functionality
 function TotpCell({ passwordId }: { passwordId: string }) {
   const { t } = useTranslation()
@@ -207,6 +218,7 @@ function TotpCell({ passwordId }: { passwordId: string }) {
     setIsBusy(true)
     try {
       const result = await refetch()
+      if (result.error) throw result.error
       if (result.data?.totpCode) {
         // Decrypt TOTP code if it's encrypted
         let totpCode = result.data.totpCode
@@ -436,7 +448,6 @@ export function PasswordsTable({
           resourceId: passwordId,
           resourceType: "password",
           actionType: "copy_password",
-          logToAudit: false, // getPassword already recorded this access
           successMessage: t("clipboard.passwordCopied"),
         })
       }
@@ -781,13 +792,15 @@ export function PasswordsTable({
                             </DropdownMenuItem>
                             {hasPermission("password.view") && (
                               <>
-                                <DropdownMenuItem
-                                  onClick={() => handleCopyPassword(pwd.id)}
-                                  disabled={copyingPasswordId === pwd.id}
-                                >
-                                  <Copy className="mr-2 h-4 w-4" />
-                                  {copyingPasswordId === pwd.id ? t("passwords.copying") : t("passwords.copyPassword")}
-                                </DropdownMenuItem>
+                                {!pwd.signInWith && (
+                                  <DropdownMenuItem
+                                    onClick={() => handleCopyPassword(pwd.id)}
+                                    disabled={copyingPasswordId === pwd.id}
+                                  >
+                                    <Copy className="mr-2 h-4 w-4" />
+                                    {copyingPasswordId === pwd.id ? t("passwords.copying") : t("passwords.copyPassword")}
+                                  </DropdownMenuItem>
+                                )}
                                 {pwd.hasTotp && (
                                   <DropdownMenuItem
                                     onClick={() => handleCopyTotp(pwd.id)}
@@ -811,7 +824,7 @@ export function PasswordsTable({
                                 {t("passwords.sharePassword")}
                               </DropdownMenuItem>
                             )}
-                            {hasPermission("password.view") && (
+                            {hasPermission("password.view") && !pwd.signInWith && (
                               <DropdownMenuItem
                                 onClick={() => {
                                   setQrDialogPassword(pwd.id)
@@ -840,10 +853,10 @@ export function PasswordsTable({
 
                       {/* Details */}
                       <div className="space-y-2 text-sm">
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between gap-3">
                           <span className="text-muted-foreground">{t("passwords.username")}:</span>
-                          <div className="flex items-center gap-2">
-                            <span className="font-mono text-xs">{pwd.username}</span>
+                          <div className="flex min-w-0 items-center gap-2">
+                            <span className="font-mono text-xs truncate">{pwd.username}</span>
                             {hasPermission("password.view") && (
                               <Button
                                 variant="ghost"
@@ -861,16 +874,25 @@ export function PasswordsTable({
                             )}
                           </div>
                         </div>
-                        {hasPermission("password.view") && (
+                        {pwd.signInWith ? (
                           <div className="flex items-center justify-between">
                             <span className="text-muted-foreground">{t("common.password")}:</span>
-                            <PasswordCell passwordId={pwd.id} />
+                            <ProviderBadge provider={pwd.signInWith} />
                           </div>
+                        ) : (
+                          <>
+                            {hasPermission("password.view") && (
+                              <div className="flex items-center justify-between">
+                                <span className="text-muted-foreground">{t("common.password")}:</span>
+                                <PasswordCell passwordId={pwd.id} />
+                              </div>
+                            )}
+                            <div className="flex items-center justify-between">
+                              <span className="text-muted-foreground">{t("passwords.strength")}:</span>
+                              {getStrengthBadge(pwd.strength)}
+                            </div>
+                          </>
                         )}
-                        <div className="flex items-center justify-between">
-                          <span className="text-muted-foreground">{t("passwords.strength")}:</span>
-                          {getStrengthBadge(pwd.strength)}
-                        </div>
                         {hasPermission("password.view") && pwd.hasTotp && (
                           <div className="flex items-center justify-between">
                             <span className="text-muted-foreground">TOTP:</span>
@@ -1007,14 +1029,16 @@ export function PasswordsTable({
                   </div>
                 </TableCell>
                 <TableCell>
-                  {hasPermission("password.view") ? (
+                  {pwd.signInWith ? (
+                    <ProviderBadge provider={pwd.signInWith} />
+                  ) : hasPermission("password.view") ? (
                     <PasswordCell passwordId={pwd.id} />
                   ) : (
                     <span className="text-xs text-muted-foreground">-</span>
                   )}
                 </TableCell>
                 <TableCell>
-                  {getStrengthBadge(pwd.strength)}
+                  {pwd.signInWith ? <span className="text-xs text-muted-foreground">-</span> : getStrengthBadge(pwd.strength)}
                 </TableCell>
                 <TableCell>
                   {hasPermission("password.view") ? (
@@ -1061,13 +1085,15 @@ export function PasswordsTable({
                       </DropdownMenuItem>
                       {hasPermission("password.view") && (
                         <>
-                          <DropdownMenuItem
-                            onClick={() => handleCopyPassword(pwd.id)}
-                            disabled={copyingPasswordId === pwd.id}
-                          >
-                            <Copy className="mr-2 h-4 w-4" />
-                            {copyingPasswordId === pwd.id ? t("passwords.copying") : t("passwords.copyPassword")}
-                          </DropdownMenuItem>
+                          {!pwd.signInWith && (
+                            <DropdownMenuItem
+                              onClick={() => handleCopyPassword(pwd.id)}
+                              disabled={copyingPasswordId === pwd.id}
+                            >
+                              <Copy className="mr-2 h-4 w-4" />
+                              {copyingPasswordId === pwd.id ? t("passwords.copying") : t("passwords.copyPassword")}
+                            </DropdownMenuItem>
+                          )}
                           {pwd.hasTotp && (
                             <DropdownMenuItem
                               onClick={() => handleCopyTotp(pwd.id)}
@@ -1091,7 +1117,7 @@ export function PasswordsTable({
                           {t("passwords.sharePassword")}
                         </DropdownMenuItem>
                       )}
-                      {hasPermission("password.view") && (
+                      {hasPermission("password.view") && !pwd.signInWith && (
                         <DropdownMenuItem
                           onClick={() => {
                             setQrDialogPassword(pwd.id)

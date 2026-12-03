@@ -16,6 +16,7 @@ import {
   Tag,
   Share2,
   Shield,
+  LogIn,
   MoreVertical,
   X,
 } from "lucide-react"
@@ -32,6 +33,7 @@ interface BulkOperationsToolbarProps {
   onBulkShare: () => void
   onBulkUnshare: () => void
   onBulkStrength: () => void
+  onBulkSignIn: () => void
   onClearSelection: () => void
   hasDeletePermission: boolean
   hasEditPermission: boolean
@@ -47,6 +49,7 @@ export function BulkOperationsToolbar({
   onBulkShare,
   onBulkUnshare,
   onBulkStrength,
+  onBulkSignIn,
   onClearSelection,
   hasDeletePermission,
   hasEditPermission,
@@ -106,6 +109,10 @@ export function BulkOperationsToolbar({
                         <Shield className="h-4 w-4 mr-2" />
                         {t("passwords.bulk.updateStrength")}
                       </DropdownMenuItem>
+                      <DropdownMenuItem onClick={onBulkSignIn}>
+                        <LogIn className="h-4 w-4 mr-2" />
+                        {t("passwords.signInMethod")}
+                      </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem onClick={onBulkTag}>
                         <Tag className="h-4 w-4 mr-2" />
@@ -158,8 +165,8 @@ export function BulkOperationsToolbar({
                       className="h-8 whitespace-nowrap flex-shrink-0"
                     >
                       <Folder className="h-4 w-4 mr-2" />
-                      <span className="hidden lg:inline">{t("passwords.bulk.moveToFolder")}</span>
-                      <span className="lg:hidden">{t("common.move")}</span>
+                      <span className="hidden 2xl:inline">{t("passwords.bulk.moveToFolder")}</span>
+                      <span className="2xl:hidden">{t("common.move")}</span>
                     </Button>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
@@ -186,33 +193,35 @@ export function BulkOperationsToolbar({
                       className="h-8 whitespace-nowrap flex-shrink-0"
                     >
                       <Shield className="h-4 w-4 mr-2" />
-                      <span className="hidden lg:inline">{t("passwords.bulk.updateStrength")}</span>
-                      <span className="lg:hidden">{t("passwords.strength")}</span>
+                      <span className="hidden 2xl:inline">{t("passwords.bulk.updateStrength")}</span>
+                      <span className="2xl:hidden">{t("passwords.strength")}</span>
+                    </Button>
+                    <Button variant="outline" size="sm" onClick={onBulkSignIn} className="h-8 whitespace-nowrap flex-shrink-0">
+                      <LogIn className="h-4 w-4 mr-2" />
+                      {t("passwords.signInMethod")}
                     </Button>
                   </>
                 )}
 
                 {hasSharePermission && (
-                  <>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={onBulkShare}
-                      className="h-8 whitespace-nowrap flex-shrink-0"
-                    >
-                      <Share2 className="h-4 w-4 mr-2" />
-                      {t("passwords.bulk.share")}
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={onBulkUnshare}
-                      className="h-8 whitespace-nowrap flex-shrink-0"
-                    >
-                      <Share2 className="h-4 w-4 mr-2" />
-                      {t("passwords.bulk.unshare")}
-                    </Button>
-                  </>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="outline" size="sm" className="h-8 whitespace-nowrap flex-shrink-0">
+                        <Share2 className="h-4 w-4 mr-2" />
+                        {t("passwords.bulk.share")}
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem onClick={onBulkShare}>
+                        <Share2 className="h-4 w-4 mr-2" />
+                        {t("passwords.bulk.share")}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={onBulkUnshare}>
+                        <Share2 className="h-4 w-4 mr-2" />
+                        {t("passwords.bulk.unshare")}
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 )}
 
                 {hasDeletePermission && (

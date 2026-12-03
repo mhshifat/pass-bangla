@@ -101,6 +101,10 @@ export function ExportPasswordDialog({
     startTransition(async () => {
       try {
         const result = await exportPasswordsAction(options)
+        if (result.refused) {
+          setError(result.refused)
+          return
+        }
 
         // Create download
         const blob = new Blob([result.content], { type: result.mimeType })

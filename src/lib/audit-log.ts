@@ -3,6 +3,8 @@ import prisma from "./prisma"
 import { Prisma } from "@/app/generated"
 import { getSession } from "./session"
 import { getUserCompanyId } from "./user-company"
+import { getRequestContext, type RequestContext } from "./request-context"
+import { getIpGeolocation } from "./ip-whitelist"
 
 interface CreateAuditLogParams {
   action: string
@@ -52,7 +54,11 @@ function logAuditFailure(params: CreateAuditLogParams, error: unknown): void {
   console.error(`[Audit Log Error] Params:`, JSON.stringify(params, null, 2))
 }
 
-async function writeAuditLog(params: CreateAuditLogParams, userId: string | null): Promise<void> {
+async function writeAuditLog(
+  params: CreateAuditLogParams,
+  userId: string | null,
+  request: RequestContext
+): Promise<void> {
   try {
     let companyId = params.companyId
 
@@ -66,7 +72,16 @@ async function writeAuditLog(params: CreateAuditLogParams, userId: string | null
       console.log(`[Audit Log] Attempting to create: ${params.action} for ${params.resource}${params.resourceId ? ` (${params.resourceId})` : ""} by user ${userId || "unknown"} (company: ${companyId || "none"})`)
     }
 
-    await prisma.auditLog.create({
+    const ipAddress = params.ipAddress || request.ipAddress
+    // The edge supplies the location; otherwise it is resolved (and cached) from the IP
+    let { country, city } = request
+    if (!country && ipAddress) {
+      const geo = await getIpGeolocation(ipAddress).catch(() => null)
+      country = geo?.countryCode ?? null
+      city = geo?.city ?? null
+    }
+
+    const row = await prisma.auditLog.create({
       data: {
         userId: userId || null,
         companyId: companyId || null,
@@ -75,11 +90,37 @@ async function writeAuditLog(params: CreateAuditLogParams, userId: string | null
         resourceId: params.resourceId || null,
         details: typeof params.details === "string" ? { message: params.details } : (params.details as Prisma.InputJsonValue) || Prisma.JsonNull,
         status: params.status || "SUCCESS",
-        ipAddress: params.ipAddress || null,
-        userAgent: params.userAgent || null,
+        ipAddress,
+        userAgent: params.userAgent || request.userAgent,
+        country,
+        city,
+        source: request.source,
+        deviceId: request.deviceId,
       },
       select: { id: true },
     })
+
+    // Loaded on demand: the mailer is only needed for the few actions that warn someone
+    if (userId) {
+      const { isAlertCandidate, notifyAccountOwner } = await import("./security-alerts")
+      if (isAlertCandidate(params.action)) {
+        const { runAfterResponse } = await import("./mailer")
+        runAfterResponse(() =>
+          notifyAccountOwner({
+            id: row.id,
+            action: params.action,
+            userId,
+            companyId: companyId || null,
+            ipAddress,
+            userAgent: params.userAgent || request.userAgent,
+            country,
+            city,
+            source: request.source,
+            deviceId: request.deviceId,
+          })
+        )
+      }
+    }
   } catch (error) {
     logAuditFailure(params, error)
   }
@@ -114,17 +155,20 @@ export async function createAuditLog(
     }
   }
 
+  // Read now for the same reason as the session
+  const request = await getRequestContext()
+
   const sync = options.sync ?? writesInlineByDefault(params)
   if (!sync) {
     try {
-      after(() => writeAuditLog(params, userId))
+      after(() => writeAuditLog(params, userId, request))
       return
     } catch {
       // after() is unavailable outside a request scope (scripts, jobs) — write inline instead
     }
   }
 
-  await writeAuditLog(params, userId)
+  await writeAuditLog(params, userId, request)
 }
 
 /**

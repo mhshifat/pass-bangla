@@ -1155,6 +1155,7 @@ export const authRouter = createTRPCRouter({
                 mfaRequired: true,
             })
                 .setProtectedHeader({ alg: "HS256" })
+                .setJti(crypto.randomUUID()) // two sign-ins in one second must not share a token
                 .setExpirationTime(`${timeoutMinutes}m`)
                 .sign(secret)
 
@@ -1222,6 +1223,7 @@ export const authRouter = createTRPCRouter({
                 mfaRequired: ctx.mfaRequired,
             })
                 .setProtectedHeader({ alg: "HS256" })
+                .setJti(crypto.randomUUID()) // two sign-ins in one second must not share a token
                 .setExpirationTime(`${timeoutMinutes}m`)
                 .sign(secret)
 
@@ -2175,15 +2177,13 @@ export const authRouter = createTRPCRouter({
             ])
 
             // Create audit log
-            await prisma.auditLog.create({
-                data: {
-                    action: "MFA_RESET",
-                    resource: "User",
-                    userId: input.userId,
-                    resourceId: input.userId,
-                    details: `MFA reset by admin ${ctx.userId}`,
-                    status: "SUCCESS",
-                },
+            await createAuditLog({
+                action: "MFA_RESET",
+                resource: "User",
+                userId: ctx.userId,
+                companyId: ctx.companyId,
+                resourceId: input.userId,
+                details: "MFA reset by an administrator",
             })
 
             return { success: true };

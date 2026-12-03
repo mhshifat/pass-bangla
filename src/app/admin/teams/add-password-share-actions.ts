@@ -1,5 +1,6 @@
 "use server"
 
+import type { SignInProvider } from "@/lib/sign-in-providers"
 import { serverTrpc } from "@/trpc/server-caller"
 import { TRPCError } from "@trpc/server"
 import { revalidatePath } from "next/cache"
@@ -71,7 +72,8 @@ export async function createPasswordAndShareAction(
 ) {
   const name = formData.get("name") as string
   const username = formData.get("username") as string
-  const password = formData.get("password") as string
+  const password = (formData.get("password") as string | null) ?? ""
+  const signInWith = (formData.get("signInWith") as SignInProvider | null) || null
   const url = formData.get("url") as string
   const folderId = formData.get("folderId") as string
   const notes = formData.get("notes") as string
@@ -88,6 +90,7 @@ export async function createPasswordAndShareAction(
       name,
       username,
       password,
+      signInWith,
       url: url || null,
       folderId: folderId || null,
       notes: notes || null,

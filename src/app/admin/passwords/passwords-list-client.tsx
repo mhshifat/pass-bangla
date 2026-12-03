@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button"
 import { Zap } from "lucide-react"
 import { updatePasswordAction, deletePasswordAction } from "@/app/admin/passwords/actions"
 import { trpc } from "@/trpc/client"
+import { useAccessRefused } from "@/hooks/use-access-refused"
 import { toast } from "sonner"
 import { usePermissions } from "@/hooks/use-permissions"
 import { showErrorFromException } from "@/lib/error-toast"
@@ -47,6 +48,10 @@ const BulkTagDialog = dynamic(
 )
 const BulkShareDialog = dynamic(
   () => import("@/modules/passwords/client/bulk-share-dialog").then((m) => m.BulkShareDialog),
+  { ssr: false }
+)
+const BulkSignInDialog = dynamic(
+  () => import("@/modules/passwords/client/bulk-sign-in-dialog").then((m) => m.BulkSignInDialog),
   { ssr: false }
 )
 const BulkStrengthDialog = dynamic(
@@ -121,6 +126,7 @@ interface Password {
   name: string
   username: string
   url?: string | null
+  signInWith?: string | null
   folder: string | null
   strength: "strong" | "medium" | "weak"
   shared: boolean
@@ -179,6 +185,8 @@ export function PasswordsListClient({ passwords, pagination }: PasswordsListClie
   const bulkShareMounted = useEverOpened(isBulkShareOpen)
   const bulkUnshareMounted = useEverOpened(isBulkUnshareOpen)
   const bulkStrengthMounted = useEverOpened(isBulkStrengthOpen)
+  const [isBulkSignInOpen, setIsBulkSignInOpen] = useState(false)
+  const bulkSignInMounted = useEverOpened(isBulkSignInOpen)
   const bulkDeleteMounted = useEverOpened(isBulkDeleteOpen)
   const [bulkTagMode, setBulkTagMode] = useState<"assign" | "remove">("assign")
 
@@ -226,7 +234,7 @@ export function PasswordsListClient({ passwords, pagination }: PasswordsListClie
   }, [passwords])
 
   // Fetch password details for editing
-  const { data: passwordData, isLoading: isLoadingPasswordData } = trpc.passwords.getById.useQuery(
+  const { data: passwordData, isLoading: isLoadingPasswordData, error: accessError } = trpc.passwords.getById.useQuery(
     { id: passwordToEdit?.id || "" },
     {
       enabled: isEditDialogOpen && !!passwordToEdit?.id,
@@ -234,6 +242,8 @@ export function PasswordsListClient({ passwords, pagination }: PasswordsListClie
       refetchOnWindowFocus: false,
     }
   )
+
+  useAccessRefused(accessError)
 
   const handleViewDetails = (password: Password) => {
     setSelectedPassword(password)
@@ -358,6 +368,7 @@ export function PasswordsListClient({ passwords, pagination }: PasswordsListClie
         onBulkShare={() => setIsBulkShareOpen(true)}
         onBulkUnshare={() => setIsBulkUnshareOpen(true)}
         onBulkStrength={() => setIsBulkStrengthOpen(true)}
+        onBulkSignIn={() => setIsBulkSignInOpen(true)}
         onClearSelection={() => setSelectedIds([])}
         hasDeletePermission={hasPermission("password.delete")}
         hasEditPermission={hasPermission("password.edit")}
@@ -465,6 +476,14 @@ export function PasswordsListClient({ passwords, pagination }: PasswordsListClie
           onOpenChange={setIsBulkUnshareOpen}
           passwordIds={selectedIds}
           mode="unshare"
+          onSuccess={handleBulkSuccess}
+        />
+      )}
+      {bulkSignInMounted && (
+        <BulkSignInDialog
+          open={isBulkSignInOpen}
+          onOpenChange={setIsBulkSignInOpen}
+          passwordIds={selectedIds}
           onSuccess={handleBulkSuccess}
         />
       )}

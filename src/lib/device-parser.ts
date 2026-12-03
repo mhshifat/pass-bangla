@@ -121,3 +121,9 @@ export function parseUserAgent(userAgent: string | null): DeviceInfo {
   }
 }
 
+/** Compact label for tables, e.g. "Chrome · Windows"; the client type is shown by an icon. */
+export function shortDeviceName(userAgent: string | null, source: string | null): string {
+  if (source === "mobile") return "Android app"
+  const { browser, os } = parseUserAgent(userAgent)
+  return [browser, os?.replace("Windows 10/11", "Windows")].filter(Boolean).join(" · ") || "Unknown device"
+}

@@ -72,7 +72,7 @@ export const insightsRouter = createTRPCRouter({
       ] = await Promise.all([
         prisma.password.count({ where: passwordWhere }),
         prisma.password.count({
-          where: { ...passwordWhere, strength: "STRONG" },
+          where: { ...passwordWhere, signInWith: null, strength: "STRONG" },
         }),
         prisma.password.count({
           where: { ...passwordWhere, strength: "MEDIUM" },
@@ -109,6 +109,7 @@ export const insightsRouter = createTRPCRouter({
         prisma.password.count({
           where: {
             ...passwordWhere,
+            signInWith: null,
             rotationPolicyId: null,
           },
         }),

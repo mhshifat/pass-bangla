@@ -38,6 +38,7 @@ import { useTransition } from "react"
 import { PasswordRotationPolicy } from "@/app/generated"
 import { usePermissions } from "@/hooks/use-permissions"
 import { showErrorFromException } from "@/lib/error-toast"
+import { useClipboard } from "@/hooks/use-clipboard"
 
 export function RotationPageClient() {
   const { t } = useTranslation()
@@ -50,6 +51,8 @@ export function RotationPageClient() {
   const [rotatingPasswordId, setRotatingPasswordId] = useState<string | null>(null)
   const [showNewPasswordDialog, setShowNewPasswordDialog] = useState(false)
   const [newPassword, setNewPassword] = useState<string | null>(null)
+  const [rotatedId, setRotatedId] = useState<string | null>(null)
+  const { copy } = useClipboard()
 
   const utils = trpc.useUtils()
   const { data: policies, isLoading: policiesLoading } = trpc.passwordRotation.listPolicies.useQuery()
@@ -112,6 +115,7 @@ export function RotationPageClient() {
         if (result.success) {
           toast.success(t("passwords.rotation.autoRotateSuccess"))
           setNewPassword(result.newPassword || null)
+          setRotatedId(rotatingPasswordId)
           setShowNewPasswordDialog(true)
           setRotatingPasswordId(null)
           // Invalidate and refetch queries to update reminders immediately
@@ -441,8 +445,11 @@ export function RotationPageClient() {
             <AlertDialogAction
               onClick={async () => {
                 if (newPassword) {
-                  await navigator.clipboard.writeText(newPassword)
-                  toast.success(t("passwords.passwordCopied"))
+                  await copy(newPassword, {
+                    resourceId: rotatedId ?? undefined,
+                    actionType: "copy_password",
+                    successMessage: t("passwords.passwordCopied"),
+                  })
                 }
                 setShowNewPasswordDialog(false)
                 setNewPassword(null)

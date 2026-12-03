@@ -1,10 +1,14 @@
 import { decryptPassword } from "@/lib/crypto"
+import { providerName, SIGN_IN_PROVIDER_IDS } from "@/lib/sign-in-providers"
 import { decryptFromStorage } from "@/lib/server-crypto-migration"
 const MAX_EXPORT_ROWS = 5000
 const MAX_BULK_IDS = 500
 const IMPORT_CHUNK_SIZE = 200
 import { loadDecryptedVault, groupByIdenticalSecret, groupBySimilarSecret } from "./vault-scan"
 import prisma from "@/lib/prisma"
+import { passwordProcedure } from "./password-procedure"
+import { assertShareLinkAccess, firstInWindow } from "@/lib/access-guard"
+import { createAuditLog } from "@/lib/audit-log"
 import { createTRPCRouter, protectedProcedure, baseProcedure } from "@/trpc/init"
 import z from "zod"
 import { TRPCError } from "@trpc/server"
@@ -33,6 +37,23 @@ async function resolveOwnedPasswords(
     })
   }
   return rows.map((p) => ({ id: p.id }))
+}
+
+/** Record that a secret left the server. The write itself happens after the response. */
+async function logSecretRead(
+  ctx: { userId: string; companyId: string | null },
+  action: "PASSWORD_VIEWED" | "TOTP_VIEWED",
+  passwordId: string,
+  windowMs: number
+) {
+  if (!firstInWindow(`${action}:${ctx.userId}:${passwordId}`, windowMs)) return
+  await createAuditLog({
+    action,
+    resource: "Password",
+    resourceId: passwordId,
+    userId: ctx.userId,
+    companyId: ctx.companyId,
+  })
 }
 
 /** One summary audit entry per bulk action. */
@@ -288,6 +309,7 @@ export const passwordsRouter = createTRPCRouter({
             name: true,
             username: true,
             url: true,
+            signInWith: true,
             folderId: true,
             strength: true,
             hasTotp: true,
@@ -345,6 +367,7 @@ export const passwordsRouter = createTRPCRouter({
           name: pwd.name,
           username: pwd.username,
           url: pwd.url,
+          signInWith: pwd.signInWith,
           folder: pwd.folder?.name || null,
           folderId: pwd.folderId,
           strength: pwd.strength.toLowerCase() as "strong" | "medium" | "weak",
@@ -411,6 +434,7 @@ export const passwordsRouter = createTRPCRouter({
             name: true,
             username: true,
             url: true,
+            signInWith: true,
             folderId: true,
             strength: true,
             hasTotp: true,
@@ -442,6 +466,7 @@ export const passwordsRouter = createTRPCRouter({
           name: pwd.name,
           username: pwd.username,
           url: pwd.url,
+          signInWith: pwd.signInWith,
           folder: pwd.folder?.name || null,
           folderId: pwd.folderId,
           strength: pwd.strength.toLowerCase() as "strong" | "medium" | "weak",
@@ -473,12 +498,13 @@ export const passwordsRouter = createTRPCRouter({
       }
     }),
 
-  create: protectedProcedure("password.create")
+  create: passwordProcedure("password.create", "create")
     .input(
       z.object({
         name: z.string().min(1, "Name is required"),
         username: z.string().min(1, "Username is required"),
-        password: z.string().min(1, "Password is required"),
+        password: z.string(),
+        signInWith: z.enum(SIGN_IN_PROVIDER_IDS).optional().nullable(),
         url: z
           .string()
           .refine((val) => !val || val === "" || z.string().url().safeParse(val).success, {
@@ -491,7 +517,7 @@ export const passwordsRouter = createTRPCRouter({
         totpSecret: z.string().optional().nullable(),
         tagIds: z.array(z.string()).optional(),
         source: z.enum(["manual", "extension"]).optional().default("manual"),
-      })
+      }).refine((v) => v.signInWith || v.password, { message: "Password is required", path: ["password"] })
     )
     .mutation(async ({ input, ctx }) => {
       // Get user's companyId for policy validation
@@ -522,7 +548,7 @@ export const passwordsRouter = createTRPCRouter({
 
       // Only enforce password policy for manually created passwords (web app).
       // Extension-captured credentials from external sites are stored as-is.
-      if (input.source !== "extension") {
+      if (input.source !== "extension" && !input.signInWith) {
         const validation = await validatePasswordAgainstPolicy(
           input.password,
           user?.companyId || null
@@ -538,7 +564,9 @@ export const passwordsRouter = createTRPCRouter({
 
       // AT-REST ENCRYPTION: hardened storage key (master secret + owner id)
       const { encryptForStorage } = await import("@/lib/server-crypto-migration")
-      const encryptedPassword = encryptForStorage(input.password, ctx.userId)
+      // A "Sign in with …" login keeps no password of its own
+      const secret = input.signInWith ? "" : input.password
+      const encryptedPassword = encryptForStorage(secret, ctx.userId)
 
       // Encrypt TOTP secret if provided (using same method)
       // Normalize TOTP secret: remove spaces and convert to uppercase (Google format)
@@ -551,7 +579,7 @@ export const passwordsRouter = createTRPCRouter({
       // Calculate password strength (simple implementation)
       // You can enhance this with a proper strength checker
       let strength: "STRONG" | "MEDIUM" | "WEAK" = "MEDIUM"
-      if (input.password.length >= 16 && /[A-Z]/.test(input.password) && /[a-z]/.test(input.password) && /[0-9]/.test(input.password) && /[^A-Za-z0-9]/.test(input.password)) {
+      if (input.signInWith || (input.password.length >= 16 && /[A-Z]/.test(input.password) && /[a-z]/.test(input.password) && /[0-9]/.test(input.password) && /[^A-Za-z0-9]/.test(input.password))) {
         strength = "STRONG"
       } else if (input.password.length < 8) {
         strength = "WEAK"
@@ -564,6 +592,7 @@ export const passwordsRouter = createTRPCRouter({
           username: input.username,
           password: encryptedPassword,
           url: input.url || null,
+          signInWith: input.signInWith || null,
           folderId: input.folderId || null,
           notes: input.notes || null,
           strength,
@@ -631,13 +660,14 @@ export const passwordsRouter = createTRPCRouter({
       return { password }
     }),
 
-  update: protectedProcedure("password.edit")
+  update: passwordProcedure("password.edit", "edit")
     .input(
       z.object({
         id: z.string().min(1, "Password ID is required"),
         name: z.string().min(1, "Name is required"),
         username: z.string().min(1, "Username is required"),
-        password: z.string().min(1, "Password is required"),
+        password: z.string(),
+        signInWith: z.enum(SIGN_IN_PROVIDER_IDS).optional().nullable(),
         url: z
           .string()
           .refine((val) => !val || val === "" || z.string().url().safeParse(val).success, {
@@ -649,7 +679,7 @@ export const passwordsRouter = createTRPCRouter({
         notes: z.string().optional().nullable(),
         totpSecret: z.string().optional().nullable(),
         tagIds: z.array(z.string()).optional(),
-      })
+      }).refine((v) => v.signInWith || v.password || v.signInWith === undefined, { message: "Password is required", path: ["password"] })
     )
     .mutation(async ({ input, ctx }) => {
       const tagIdsArray = input.tagIds
@@ -675,6 +705,7 @@ export const passwordsRouter = createTRPCRouter({
             hasTotp: true,
             totpSecret: true,
             expiresAt: true,
+            signInWith: true,
           },
         }),
         tagIdsArray !== undefined
@@ -736,13 +767,20 @@ export const passwordsRouter = createTRPCRouter({
           return false
         }
       }
-      const passwordChanged = !isUnchanged(existingPassword.password, input.password)
+      // Clients that predate the field send none: a typed password then replaces the provider
+      const signInWith =
+        input.signInWith !== undefined ? input.signInWith : input.password ? null : existingPassword.signInWith
+      if (!signInWith && !input.password) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "Password is required" })
+      }
+      const secret = signInWith ? "" : input.password
+      const passwordChanged = !isUnchanged(existingPassword.password, secret)
       const totpChanged = !isUnchanged(existingPassword.totpSecret, normalizedTotp)
       const secretChanged = passwordChanged || totpChanged
 
       const encryptedPassword =
         passwordChanged || !existingPassword.password.startsWith("v2:")
-          ? encryptForStorage(input.password, ctx.userId)
+          ? encryptForStorage(secret, ctx.userId)
           : existingPassword.password
       const encryptedTotpSecret =
         normalizedTotp === null
@@ -753,7 +791,7 @@ export const passwordsRouter = createTRPCRouter({
 
       // Calculate password strength
       let strength: "STRONG" | "MEDIUM" | "WEAK" = "MEDIUM"
-      if (input.password.length >= 16 && /[A-Z]/.test(input.password) && /[a-z]/.test(input.password) && /[0-9]/.test(input.password) && /[^A-Za-z0-9]/.test(input.password)) {
+      if (signInWith || (input.password.length >= 16 && /[A-Z]/.test(input.password) && /[a-z]/.test(input.password) && /[0-9]/.test(input.password) && /[^A-Za-z0-9]/.test(input.password))) {
         strength = "STRONG"
       } else if (input.password.length < 8) {
         strength = "WEAK"
@@ -772,6 +810,7 @@ export const passwordsRouter = createTRPCRouter({
             username: input.username,
             password: encryptedPassword,
             url: input.url || null,
+            signInWith,
             folderId: input.folderId || null,
             notes: input.notes || null,
             strength,
@@ -836,7 +875,7 @@ export const passwordsRouter = createTRPCRouter({
       return { password }
     }),
 
-  getById: protectedProcedure("password.view")
+  getById: passwordProcedure("password.view", "open")
     .input(
       z.object({
         id: z.string().min(1, "Password ID is required"),
@@ -884,6 +923,7 @@ export const passwordsRouter = createTRPCRouter({
             username: true,
             password: true, // Encrypted
             url: true,
+            signInWith: true,
             notes: true,
             folderId: true,
             strength: true,
@@ -954,6 +994,8 @@ export const passwordsRouter = createTRPCRouter({
       
       // Check if user owns the password
       const isOwner = password.ownerId === ctx.userId
+
+      await logSecretRead(ctx, "PASSWORD_VIEWED", password.id, 30_000)
       
       // For team sharing: If user is not the owner, we need to decrypt on server
       // because the client can't decrypt with the owner's key
@@ -1021,6 +1063,7 @@ export const passwordsRouter = createTRPCRouter({
         password: finalPassword, // Encrypted for owner, decrypted for team members
         passwordEncrypted, // Flag to indicate if password is encrypted
         url: password.url,
+        signInWith: password.signInWith,
         notes: password.notes,
         folder: password.folder?.name || null,
         folderId: password.folderId,
@@ -1112,7 +1155,7 @@ export const passwordsRouter = createTRPCRouter({
       }
     }),
 
-  generateTotp: protectedProcedure("password.view")
+  generateTotp: passwordProcedure("password.view", "one-time code")
     .input(
       z.object({
         id: z.string().min(1, "Password ID is required"),
@@ -1231,13 +1274,16 @@ export const passwordsRouter = createTRPCRouter({
       // Return the (time-limited, 30s) TOTP code as plaintext to the authenticated
       // client over HTTPS. The previous userId-keyed re-encryption added no real
       // confidentiality and caused client-side "invalid format" decrypt failures.
+      // The code is re-requested every 30 s while on screen: one entry per 5 minutes
+      await logSecretRead(ctx, "TOTP_VIEWED", password.id, 5 * 60_000)
+
       return {
         totpCode,
         totpEncrypted: false,
       }
     }),
 
-  getPassword: protectedProcedure("password.view")
+  getPassword: passwordProcedure("password.view", "reveal")
     .input(
       z.object({
         id: z.string().min(1, "Password ID is required"),
@@ -1296,16 +1342,7 @@ export const passwordsRouter = createTRPCRouter({
       // Audit the view WITHOUT blocking the response. `after()` runs the DB write
       // once the password has already been returned, so Copy is not delayed by an
       // extra round-trip. (Vercel keeps the function alive for after() work.)
-      const { after } = await import("next/server")
-      const { createAuditLog } = await import("@/lib/audit-log")
-      after(() =>
-        createAuditLog({
-          action: "PASSWORD_VIEWED",
-          resource: "Password",
-          resourceId: password.id,
-          userId: ctx.userId,
-        }).catch((e) => console.error("[getPassword] audit log failed:", e))
-      )
+      await logSecretRead(ctx, "PASSWORD_VIEWED", password.id, 30_000)
 
       // Decrypt the at-rest ciphertext on the SERVER and return plaintext to the
       // authenticated client over HTTPS. v2 storage is encrypted with a server-only
@@ -1348,7 +1385,7 @@ export const passwordsRouter = createTRPCRouter({
       }
     }),
 
-  delete: protectedProcedure("password.delete")
+  delete: passwordProcedure("password.delete", "delete")
     .input(
       z.object({
         id: z.string().min(1, "Password ID is required"),
@@ -1433,10 +1470,10 @@ export const passwordsRouter = createTRPCRouter({
       const expiringWindow = { gt: now, lte: sevenDaysFromNow }
 
       // Bounded aggregates over the same accessible set, run together
-      const [byStrength, expiringSoon, recentCount, favoritesCount] = await Promise.all([
+      const [byStrength, expiringSoon, recentCount, favoritesCount, providerCount] = await Promise.all([
         prisma.password.groupBy({
           by: ["strength"],
-          where,
+          where: { AND: [where, { signInWith: null }] },
           _count: { _all: true },
         }),
         // Own expiry or a share expiring: all shares for owned passwords,
@@ -1465,6 +1502,7 @@ export const passwordsRouter = createTRPCRouter({
         prisma.password.count({ where: { AND: [where, { createdAt: { gte: thirtyDaysAgo } }] } }),
         // Favorites only count for the owner
         prisma.password.count({ where: { ownerId: ctx.userId, isFavorite: true } }),
+        prisma.password.count({ where: { AND: [where, { signInWith: { not: null } }] } }),
       ])
 
       const countFor = (strength: "STRONG" | "MEDIUM" | "WEAK") =>
@@ -1472,10 +1510,11 @@ export const passwordsRouter = createTRPCRouter({
       const strongCount = countFor("STRONG")
       const mediumCount = countFor("MEDIUM")
       const weakCount = countFor("WEAK")
-      const total = byStrength.reduce((sum, g) => sum + g._count._all, 0)
+      const withPassword = byStrength.reduce((sum, g) => sum + g._count._all, 0)
+      const total = withPassword + providerCount
 
       // Calculate percentage of strong passwords
-      const strongPercentage = total > 0 ? Math.round((strongCount / total) * 100) : 0
+      const strongPercentage = withPassword > 0 ? Math.round((strongCount / withPassword) * 100) : 0
 
       return {
         total,
@@ -1510,7 +1549,7 @@ export const passwordsRouter = createTRPCRouter({
       }
     }),
 
-  importCommit: protectedProcedure("password.create")
+  importCommit: passwordProcedure("password.create", "import")
     .input(
       z.object({
         passwords: z.array(
@@ -1642,7 +1681,7 @@ export const passwordsRouter = createTRPCRouter({
       }
     }),
 
-  export: protectedProcedure("password.view")
+  export: passwordProcedure("password.view", "export")
     .input(
       z.object({
         format: z.enum(["csv", "json", "bitwarden", "lastpass", "encrypted"]).default("csv"),
@@ -1714,6 +1753,7 @@ export const passwordsRouter = createTRPCRouter({
           password: true,
           ownerId: true,
           url: true,
+          signInWith: true,
           notes: true,
           strength: true,
           hasTotp: true,
@@ -1800,7 +1840,8 @@ export const passwordsRouter = createTRPCRouter({
             username: pwd.username,
             password: decryptedPassword,
             url: pwd.url || null,
-            notes: pwd.notes || null,
+            // Spreadsheet formats have no column for it, so the provider travels in the notes
+            notes: [pwd.signInWith && `Sign in with ${providerName(pwd.signInWith)}`, pwd.notes].filter(Boolean).join(" · ") || null,
             folder: pwd.folder?.name || null,
             tags: pwd.tags.map((pt) => pt.tag.name),
             strength: pwd.strength,
@@ -1918,7 +1959,7 @@ export const passwordsRouter = createTRPCRouter({
       }
     }),
 
-  bulkDelete: protectedProcedure("password.delete")
+  bulkDelete: passwordProcedure("password.delete", "delete")
     .input(
       z.object({
         passwordIds: z.array(z.string()).min(1, "At least one password ID is required").max(MAX_BULK_IDS),
@@ -2057,7 +2098,7 @@ export const passwordsRouter = createTRPCRouter({
       }
     }),
 
-  bulkShare: protectedProcedure("password.edit")
+  bulkShare: passwordProcedure("password.edit", "share")
     .input(
       z.object({
         passwordIds: z.array(z.string()).min(1, "At least one password ID is required").max(MAX_BULK_IDS),
@@ -2104,7 +2145,7 @@ export const passwordsRouter = createTRPCRouter({
       }
     }),
 
-  bulkUnshare: protectedProcedure("password.edit")
+  bulkUnshare: passwordProcedure("password.edit", "unshare")
     .input(
       z.object({
         passwordIds: z.array(z.string()).min(1, "At least one password ID is required").max(MAX_BULK_IDS),
@@ -2162,6 +2203,36 @@ export const passwordsRouter = createTRPCRouter({
         success: true,
         updated: updated.count,
       }
+    }),
+
+  bulkSetSignInWith: passwordProcedure("password.edit", "edit")
+    .input(
+      z.object({
+        passwordIds: z.array(z.string()).min(1, "At least one password ID is required").max(MAX_BULK_IDS),
+        signInWith: z.enum(SIGN_IN_PROVIDER_IDS),
+      })
+    )
+    .mutation(async ({ input, ctx }) => {
+      const owned = await resolveOwnedPasswords(input.passwordIds, ctx.userId, "update")
+      const rows = await prisma.password.findMany({
+        where: { id: { in: owned.map((p) => p.id) }, ownerId: ctx.userId },
+      })
+      const changing = rows.filter((row) => row.signInWith !== input.signInWith)
+
+      const { encryptForStorage } = await import("@/lib/server-crypto-migration")
+      const { savePasswordHistory } = await import("@/lib/password-history")
+      for (const row of changing) {
+        // The password being removed stays in history, so the change can be undone
+        if (!row.signInWith) await savePasswordHistory(row.id, row, ctx.userId, "UPDATE")
+        await prisma.password.update({
+          where: { id: row.id },
+          data: { signInWith: input.signInWith, password: encryptForStorage("", ctx.userId), strength: "STRONG" },
+        })
+      }
+
+      const ids = changing.map((row) => row.id)
+      if (ids.length) await bulkAudit(ctx, "PASSWORD_UPDATED", ids, { signInWith: input.signInWith, bulk: true })
+      return { updated: ids.length }
     }),
 
   getHistory: protectedProcedure("password.view")
@@ -2223,7 +2294,7 @@ export const passwordsRouter = createTRPCRouter({
       }
     }),
 
-  restoreVersion: protectedProcedure("password.edit")
+  restoreVersion: passwordProcedure("password.edit", "restore")
     .input(
       z.object({
         passwordId: z.string(),
@@ -2234,7 +2305,7 @@ export const passwordsRouter = createTRPCRouter({
       // Verify ownership
       const password = await prisma.password.findUnique({
         where: { id: input.passwordId },
-        select: { ownerId: true },
+        select: { ownerId: true, signInWith: true },
       })
 
       if (!password || password.ownerId !== ctx.userId) {
@@ -2256,6 +2327,12 @@ export const passwordsRouter = createTRPCRouter({
         })
       }
 
+      // An empty version dates from a "Sign in with …" login; the provider isn't kept in history
+      const emptyVersion = decryptFromStorage(historyVersion.password, password.ownerId) === ""
+      if (emptyVersion && !password.signInWith) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "That version has no password to restore" })
+      }
+
       // Get current password data for history
       const { getCurrentPasswordData, savePasswordHistory } = await import("@/lib/password-history")
       const currentData = await getCurrentPasswordData(input.passwordId)
@@ -2272,6 +2349,7 @@ export const passwordsRouter = createTRPCRouter({
           name: historyVersion.name,
           username: historyVersion.username,
           password: historyVersion.password, // Already encrypted
+          signInWith: emptyVersion ? password.signInWith : null,
           url: historyVersion.url,
           notes: historyVersion.notes,
           folderId: historyVersion.folderId,
@@ -2529,7 +2607,7 @@ export const passwordsRouter = createTRPCRouter({
       }
     }),
 
-  bulkResolveDuplicates: protectedProcedure("password.edit")
+  bulkResolveDuplicates: passwordProcedure("password.edit", "delete")
     .input(
       z.object({
         action: z.enum(["delete", "merge"]),
@@ -2647,7 +2725,7 @@ export const passwordsRouter = createTRPCRouter({
       // Verify ownership
       const password = await prisma.password.findUnique({
         where: { id: input.passwordId },
-        select: { id: true, password: true, ownerId: true, name: true },
+        select: { id: true, password: true, ownerId: true, name: true, signInWith: true },
       })
 
       if (!password || password.ownerId !== ctx.userId) {
@@ -2655,6 +2733,10 @@ export const passwordsRouter = createTRPCRouter({
           code: "FORBIDDEN",
           message: "You don't have permission to check this password",
         })
+      }
+
+      if (password.signInWith) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "This login has no password to check" })
       }
 
       // Decrypt password - try both encryption methods
@@ -2727,9 +2809,9 @@ export const passwordsRouter = createTRPCRouter({
 
       // One chunk per call; the client loops with nextOffset so no request nears the time limit
       const [total, passwords] = await Promise.all([
-        prisma.password.count({ where: { ownerId: ctx.userId } }),
+        prisma.password.count({ where: { ownerId: ctx.userId, signInWith: null } }),
         prisma.password.findMany({
-          where: { ownerId: ctx.userId },
+          where: { ownerId: ctx.userId, signInWith: null },
           orderBy: [{ createdAt: "asc" }, { id: "asc" }],
           skip: offset,
           take: limit,
@@ -3024,6 +3106,7 @@ export const passwordsRouter = createTRPCRouter({
             name: true,
             username: true,
             url: true,
+            signInWith: true,
             folderId: true,
             strength: true,
             hasTotp: true,
@@ -4055,7 +4138,7 @@ export const passwordsRouter = createTRPCRouter({
     }),
 
   // Temporary Password Sharing
-  createTemporaryShare: protectedProcedure("password.share")
+  createTemporaryShare: passwordProcedure("password.share", "share link")
     .input(
       z.object({
         passwordId: z.string(),
@@ -4164,10 +4247,12 @@ export const passwordsRouter = createTRPCRouter({
           password: {
             select: {
               id: true,
+              companyId: true,
               name: true,
               username: true,
               password: true, // Encrypted
               url: true,
+              signInWith: true,
               notes: true,
               hasTotp: true,
               totpSecret: true, // Encrypted
@@ -4216,6 +4301,8 @@ export const passwordsRouter = createTRPCRouter({
           message: "Maximum number of accesses reached for this share link",
         })
       }
+
+      await assertShareLinkAccess(temporaryShare.password.companyId, temporaryShare.passwordId)
 
       // Capture client info for the access log
       let ipAddress: string | null = null
@@ -4293,6 +4380,13 @@ export const passwordsRouter = createTRPCRouter({
 
       await prisma.temporaryShareAccess.create({
         data: { shareId: temporaryShare.id, ipAddress, userAgent },
+      })
+      await createAuditLog({
+        action: "PASSWORD_SHARE_ACCESSED",
+        resource: "Password",
+        resourceId: temporaryShare.passwordId,
+        companyId: temporaryShare.password.companyId,
+        details: { passwordName: temporaryShare.password.name },
       })
 
       // For temporary shares with TOTP, we return the encrypted TOTP secret
@@ -4455,7 +4549,7 @@ export const passwordsRouter = createTRPCRouter({
       }
     }),
 
-  updateTemporaryShare: protectedProcedure("password.share")
+  updateTemporaryShare: passwordProcedure("password.share", "share link")
     .input(
       z.object({
         shareId: z.string(),

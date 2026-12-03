@@ -44,6 +44,7 @@ import { FormErrorDisplay } from "@/components/shared/form-error-display"
 import { useEffect } from "react"
 import { useTranslation } from "react-i18next"
 import { usePasswordDecryption } from "@/hooks/use-password-decryption"
+import { SIGN_IN_PROVIDERS, SIGN_IN_PROVIDER_IDS } from "@/lib/sign-in-providers"
 
 // "auth.buffer.com" → "https://auth.buffer.com"; values that already have a scheme are kept
 function withHttps(value: string): string {
@@ -55,7 +56,8 @@ function withHttps(value: string): string {
 const passwordSchema = z.object({
   name: z.string().min(1, "Name is required"),
   username: z.string().min(1, "Username is required"),
-  password: z.string().min(1, "Password is required"),
+  signInWith: z.string(),
+  password: z.string(),
   url: z
     .string()
     .refine((val) => val.trim() === "" || z.string().url().safeParse(withHttps(val)).success, {
@@ -68,7 +70,7 @@ const passwordSchema = z.object({
   enableTotp: z.boolean(),
   totpSecret: z.string().optional(),
   tagIds: z.array(z.string()).optional(),
-})
+}).refine((v) => v.signInWith !== "none" || v.password.length > 0, { message: "Password is required", path: ["password"] })
 
 type PasswordFormValues = z.infer<typeof passwordSchema>
 
@@ -77,6 +79,7 @@ interface Password {
   name: string
   username: string
   password: string
+  signInWith?: string | null
   passwordEncrypted?: boolean // Flag indicating if password is encrypted
   passwordDecryptionError?: boolean
   url?: string | null
@@ -142,6 +145,7 @@ export function PasswordFormDialog({
     defaultValues: {
       name: "",
       username: "",
+      signInWith: "none",
       password: "",
       url: "",
       folderId: "",
@@ -153,6 +157,7 @@ export function PasswordFormDialog({
   })
 
   const enableTotp = form.watch("enableTotp")
+  const withProvider = form.watch("signInWith") !== "none"
 
   // Client-side decryption for encrypted passwords
   const encryptedPassword = password?.passwordEncrypted ? password.password : null
@@ -178,7 +183,7 @@ export function PasswordFormDialog({
     if (open) {
       if (password && mode === "edit") {
         // Wait for decryption to complete if password is encrypted
-        if (password.passwordEncrypted && (isDecryptingPassword || (!decryptionError && !finalPassword && password.password))) {
+        if (password.passwordEncrypted && !password.signInWith && (isDecryptingPassword || (!decryptionError && !finalPassword && password.password))) {
           return // Don't reset form while decrypting or if decryption hasn't produced a result yet
         }
 
@@ -187,6 +192,7 @@ export function PasswordFormDialog({
         form.reset({
           name: password.name,
           username: password.username,
+          signInWith: password.signInWith || "none",
           password: password.passwordDecryptionError || decryptionError ? "" : (finalPassword || password.password || ""),
           url: password.url || "",
           folderId: password.folderId || "",
@@ -199,6 +205,7 @@ export function PasswordFormDialog({
         form.reset({
           name: "",
           username: "",
+          signInWith: "none",
           password: "",
           url: "",
           folderId: "",
@@ -249,6 +256,8 @@ export function PasswordFormDialog({
       const formData = new FormData(e.currentTarget)
       // Ensure totpSecret is only included if enableTotp is true
       const values = form.getValues()
+      if (values.signInWith === "none") formData.delete("signInWith")
+      else formData.set("signInWith", values.signInWith)
       if (!values.enableTotp || !values.totpSecret) {
         formData.delete("totpSecret")
       }
@@ -273,7 +282,8 @@ export function PasswordFormDialog({
       const data = {
         name: values.name,
         username: values.username,
-        password: values.password,
+        password: values.signInWith === "none" ? values.password : "",
+        signInWith: values.signInWith === "none" ? null : values.signInWith,
         url: withHttps(values.url || "") || null,
         folderId: values.folderId || null,
         notes: values.notes || null,
@@ -301,7 +311,7 @@ export function PasswordFormDialog({
       <Dialog open={open} onOpenChange={handleDialogOpenChange}>
         <DialogContent className="sm:max-w-[600px] max-h-[90vh]">
           <DialogHeader>
-            <div className="flex items-start justify-between">
+            <div className="flex flex-col items-center gap-3 px-6 sm:flex-row sm:items-start sm:justify-between sm:pl-0 sm:pr-8">
               <div>
                 <DialogTitle>{mode === "create" ? t("passwords.addPassword") : t("passwords.editPassword")}</DialogTitle>
                 <DialogDescription>
@@ -337,7 +347,7 @@ export function PasswordFormDialog({
                   {t("common.loading")}
                 </div>
               )}
-              <div className="overflow-y-auto max-h-[calc(90vh-180px)] pr-2 space-y-4">
+              <div className="overflow-y-auto max-h-[calc(90vh-260px)] sm:max-h-[calc(90vh-180px)] pr-2 space-y-4">
                 <FormField
                   control={form.control}
                   name="name"
@@ -368,6 +378,32 @@ export function PasswordFormDialog({
 
                 <FormField
                   control={form.control}
+                  name="signInWith"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t("passwords.signInMethod")}</FormLabel>
+                      <Select onValueChange={(value) => value && field.onChange(value)} value={field.value}>
+                        <FormControl>
+                          <SelectTrigger className="w-full">
+                            <SelectValue />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="none">{t("common.password")}</SelectItem>
+                          {SIGN_IN_PROVIDER_IDS.map((id) => (
+                            <SelectItem key={id} value={id}>
+                              {t("passwords.signInWithProvider", { provider: SIGN_IN_PROVIDERS[id] })}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </FormItem>
+                  )}
+                />
+
+                {!withProvider && (
+                <FormField
+                  control={form.control}
                   name="password"
                   render={({ field }) => (
                     <FormItem>
@@ -392,6 +428,7 @@ export function PasswordFormDialog({
                     </FormItem>
                   )}
                 />
+                )}
 
                 <FormField
                   control={form.control}

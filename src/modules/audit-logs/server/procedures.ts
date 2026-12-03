@@ -393,27 +393,37 @@ export const auditLogsRouter = createTRPCRouter({
     }),
 
   // Log clipboard copy action
+  // Copies and autofills happen on the client, which reports them here
   logClipboardCopy: protectedProcedure("password.view")
     .input(
       z.object({
-        resourceId: z.string(),
-        resourceType: z.string().default("password"),
-        actionType: z.string().default("copy"),
+        resourceId: z.string().max(64),
+        resourceType: z.string().max(32).default("password"),
+        actionType: z.string().max(32).default("copy"),
       })
     )
     .mutation(async ({ input, ctx }) => {
-      const { resourceId, resourceType, actionType } = input
-
-      await createAuditLog({
-        action: actionType,
-        resource: resourceType,
-        resourceId,
-        details: {
-          action: "clipboard_copy",
-          resourceType,
+      const password = await prisma.password.findFirst({
+        where: {
+          id: input.resourceId,
+          companyId: ctx.companyId,
+          OR: [{ ownerId: ctx.userId }, { sharedWith: { some: { teamId: { in: ctx.userTeams } } } }],
         },
-        status: "SUCCESS",
-        userId: ctx.userId || null,
+        select: { id: true, name: true },
+      })
+      if (!password) return
+
+      const field = ["username", "password", "totp", "url", "notes"].find((f) => input.actionType.includes(f))
+      await createAuditLog({
+        action: input.actionType.includes("send")
+          ? "PASSWORD_SENT"
+          : input.actionType.includes("autofill")
+            ? "PASSWORD_AUTOFILLED"
+            : "PASSWORD_COPIED",
+        resource: "Password",
+        resourceId: password.id,
+        details: { field: field ?? "password", passwordName: password.name },
+        userId: ctx.userId,
         companyId: ctx.companyId,
       })
     }),

@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation"
 import {
   LayoutDashboard,
   Users,
-  Shield,
+  Shield, ShieldAlert,
   Settings,
   Lock,
   Activity,
@@ -78,6 +78,12 @@ const navigationStructure = [
     nameKey: "audit.title",
     href: "/admin/audit-logs",
     icon: Activity,
+    permission: "audit.view",
+  },
+  {
+    nameKey: "securityAnalytics.title",
+    href: "/admin/security-analytics",
+    icon: ShieldAlert,
     permission: "audit.view",
   },
   {

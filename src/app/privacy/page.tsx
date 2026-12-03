@@ -48,7 +48,7 @@ const sections = [
           "Camera (optional): Used only when you scan an authenticator QR code. Images are not saved or sent.",
           "Clipboard: Values you copy are cleared automatically after the time you choose in Settings.",
           "Sharing: Sending a login to another app is always your choice, and it leaves PassBangla as plain text.",
-          "No advertising, no analytics trackers, and no data sold or shared for marketing.",
+          "No advertising, no third-party analytics trackers, and no data sold or shared for marketing.",
           "Delete your data: Ask your workspace admin, or contact support@passbangla.com.",
         ],
       },
@@ -77,6 +77,27 @@ const sections = [
     ],
   },
   {
+    icon: Eye,
+    title: "Workspace Security Records",
+    content: [
+      {
+        subtitle: "On the web, in the extension and in the mobile app, we record:",
+        items: [
+          "Activity: Sign-ins, and when a saved login is opened, copied, auto-filled, sent, shared, changed, exported or deleted. The secret itself is never part of the record.",
+          "Network: IP address, and the country and city estimated from it. We do not use GPS.",
+          "Device: A random ID created by PassBangla for the browser, extension install or app, plus the browser or app type.",
+        ],
+      },
+      {
+        subtitle: "Why, and who sees it:",
+        items: [
+          "Your workspace administrators use these records to investigate misuse, approve or block devices, and block people, networks or countries.",
+          "The records are used for security only, never for advertising.",
+        ],
+      },
+    ],
+  },
+  {
     icon: Lock,
     title: "How We Use Your Information",
     content: [
@@ -96,7 +117,7 @@ const sections = [
     content: [
       {
         items: [
-          "Local Storage: All data is stored locally in your browser's extension storage",
+          "Local Storage: The extension keeps your session and settings in your browser's extension storage",
           "Encryption: Passwords and sensitive data are encrypted before storage and transmission",
           "Server Sync: Data is synced with your PassBangla account (passbangla.com) over secure HTTPS connections",
           "No Third-Party Storage: We do not store your data with third-party services",
@@ -114,7 +135,7 @@ const sections = [
           "Personal communications (emails, texts, chats)",
           "Health information",
           "Financial or payment information",
-          "GPS location or device location",
+          "GPS or precise device location",
           "User activity tracking (clicks, mouse movements, keystrokes)",
           "Website content (text, images, videos from pages you visit)",
         ],
@@ -130,7 +151,7 @@ const sections = [
         items: [
           "Sell your data to third parties",
           "Share your data with advertisers or marketers",
-          "Use your data for analytics or tracking",
+          "Use your data for advertising or marketing analytics, or track you across sites",
           "Transfer your data for purposes unrelated to password management",
           "Use your data to determine creditworthiness or for lending purposes",
         ],

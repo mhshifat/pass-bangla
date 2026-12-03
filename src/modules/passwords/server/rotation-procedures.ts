@@ -1,4 +1,5 @@
 import prisma from "@/lib/prisma"
+import { passwordProcedure } from "./password-procedure"
 import { createTRPCRouter, protectedProcedure } from "@/trpc/init"
 import z from "zod"
 import { TRPCError } from "@trpc/server"
@@ -536,7 +537,7 @@ export const passwordRotationRouter = createTRPCRouter({
     }),
 
   // Complete Rotation
-  completeRotation: protectedProcedure("password.edit")
+  completeRotation: passwordProcedure("password.edit", "rotate")
     .input(
       z.object({
         rotationId: z.string(),
@@ -636,7 +637,7 @@ export const passwordRotationRouter = createTRPCRouter({
     }),
 
   // Auto Rotate Password (from reminder)
-  autoRotatePassword: protectedProcedure("password.edit")
+  autoRotatePassword: passwordProcedure("password.edit", "rotate")
     .input(
       z.object({
         passwordId: z.string(),
